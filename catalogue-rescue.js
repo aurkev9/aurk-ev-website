@@ -13,12 +13,22 @@
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
+  var thumbnails = new Set(["ROADKING-PANTHER.jpg","ROADKING-BESTIE.jpg","ROADKING-CANDY.jpg","ROADKING-GEN-BETA.jpg","ROADKING-IBRA.jpg","ROADKING-K9.jpg","ROADKING-K9-PRO.jpg","ROADKING-MUSO.jpg","ROADKING-R99-PRO.jpg","ROADKING-RAPTOR.jpg","ROADKING-RK-100E.jpg","ROADKING-RK-125E.jpg","ROADKING-RK-70E.jpg"]);
+  function thumbnailUrl(url) {
+    if (!url) return "";
+    var marker = "/website-images/";
+    var at = url.lastIndexOf(marker);
+    if (at < 0) return url;
+    var base = url.slice(at + marker.length);
+    var candidate = base.replace(/\.(?:png|webp)$/i, ".jpg");
+    return thumbnails.has(candidate) ? url.slice(0, at + marker.length) + candidate : url;
+  }
   function paint(products) {
     if (!Array.isArray(products) || !products.length) products = fallback;
     grid.innerHTML = products.map(function (p, index) {
       var id = esc(p.id);
       var name = esc(p.name || 'AUR-K EV Scooter');
-      var image = esc(p.image_url || '');
+      var image = esc(thumbnailUrl(p.image_url || ''));
       var description = esc(p.description || 'Contact AUR-K EV for details and availability.');
       var price = esc(p.price_text || 'Ask for price');
       var tag = esc(p.featured ? 'FEATURED MODEL' : (p.tag || 'AUR-K EV'));
