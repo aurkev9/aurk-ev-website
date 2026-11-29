@@ -13,14 +13,14 @@
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
-  var thumbnails = new Set(["ROADKING-PANTHER.jpg","ROADKING-BESTIE.jpg","ROADKING-CANDY.jpg","ROADKING-GEN-BETA.jpg","ROADKING-IBRA.jpg","ROADKING-K9.jpg","ROADKING-K9-PRO.jpg","ROADKING-MUSO.jpg","ROADKING-R99-PRO.jpg","ROADKING-RAPTOR.jpg","ROADKING-RK-100E.jpg","ROADKING-RK-125E.jpg","ROADKING-RK-70E.jpg"]);
+  var thumbnails = new Set(["ROADKING-PANTHER.webp","ROADKING-BESTIE.webp","ROADKING-CANDY.webp","ROADKING-GEN-BETA.webp","ROADKING-IBRA.webp","ROADKING-K9.webp","ROADKING-K9-PRO.webp","ROADKING-MUSO.webp","ROADKING-R99-PRO.webp","ROADKING-RAPTOR.webp","ROADKING-RK-100E.webp","ROADKING-RK-125E.webp","ROADKING-RK-70E.webp"]);
   function thumbnailUrl(url) {
     if (!url) return "";
     var marker = "/website-images/";
     var at = url.lastIndexOf(marker);
     if (at < 0) return url;
     var base = url.slice(at + marker.length);
-    var candidate = base.replace(/\.(?:png|webp)$/i, ".jpg");
+    var candidate = base.replace(/\.(?:png|jpe?g|webp)$/i, ".webp");
     return thumbnails.has(candidate) ? url.slice(0, at + marker.length) + candidate : url;
   }
   function paint(products) {
