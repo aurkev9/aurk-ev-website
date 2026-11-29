@@ -137,7 +137,7 @@ function renderProductDetail(product){
  document.title=product.name+" | AUR-K EV Electric Scooters Faisalabad";
  const setMeta=(selector,attribute,value)=>{
   let tag=document.head.querySelector(selector);
-  if(!tag){tag=document.createElement("meta");const match=selector.match(/\\[([^=]+)=/);if(match)tag.setAttribute(match[1],selector.match(/="([^"]+)"/)?.[1]||"");document.head.appendChild(tag);}
+  if(!tag){tag=document.createElement("meta");const match=selector.match(/\[([^=]+)=/);if(match)tag.setAttribute(match[1],selector.match(/="([^"]+)"/)?.[1]||"");document.head.appendChild(tag);}
   tag.setAttribute(attribute,value);
  };
  let canonical=document.head.querySelector('link[rel="canonical"]');
