@@ -2024,3 +2024,30 @@ body.admin-body .studio-controls {
 #section-website-studio .studio-publish-footer button{padding:10px 14px;border:1px solid #b99558;border-radius:8px;background:#b99558;color:#171717;font-size:11px;font-weight:900;cursor:pointer}
 @media(max-width:900px){#section-website-studio .studio-publishing-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#section-website-studio .studio-publishing-bottom{grid-template-columns:1fr}}
 @media(max-width:560px){#section-website-studio .studio-publishing-centre{padding:14px}#section-website-studio .studio-publishing-head{flex-direction:column}#section-website-studio .studio-publishing-actions{grid-template-columns:1fr}#section-website-studio .studio-publishing-actions button{min-height:88px}#section-website-studio .studio-publish-footer{align-items:stretch;flex-direction:column}#section-website-studio .studio-publish-footer button{width:100%}}
+
+/* AUR-K SEO & Google Ranking Centre */
+#section-seo .seo-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px;background:linear-gradient(125deg,#171717,#2b271f);border:1px solid rgba(201,164,92,.34);color:#f8f5ee}
+#section-seo .seo-hero small{color:#c9a45c;font-size:10px;font-weight:900;letter-spacing:1.7px}
+#section-seo .seo-hero h3{margin:9px 0;font-size:24px;color:#fff}
+#section-seo .seo-hero p{max-width:700px;margin:0;color:#d5d0c6;font-size:13px;line-height:1.7}
+#section-seo .seo-hero button{flex-shrink:0}
+#section-seo .seo-kpis{margin:18px 0}
+#section-seo .seo-audit-card{margin-bottom:18px}
+#section-seo .seo-audit-card .card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#section-seo .seo-audit-card .card-heading>span{font-size:11px;color:var(--muted,#777)}
+#section-seo .seo-audit-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+#section-seo .seo-check{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--border,#e6e2da);border-radius:10px;background:var(--surface,#fff)}
+#section-seo .seo-check-mark{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:50%;font-weight:900;background:#e8f4eb;color:#24743c}
+#section-seo .seo-check.warn .seo-check-mark{background:#fff2db;color:#98610b}
+#section-seo .seo-check.fail .seo-check-mark{background:#fde9e7;color:#a83229}
+#section-seo .seo-check strong{display:block;font-size:13px}
+#section-seo .seo-check p{margin:4px 0 0;color:var(--muted,#777);font-size:11px;line-height:1.55}
+#section-seo .seo-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#section-seo .seo-tools-grid h3{margin-top:0}
+#section-seo .seo-steps{padding-left:20px;color:var(--muted,#777);font-size:12px;line-height:1.8}
+#section-seo .seo-external{display:inline-flex;margin-top:10px;text-decoration:none}
+#section-seo .seo-link-list{display:grid;gap:10px;margin-top:16px}
+#section-seo .seo-link-list a,#section-seo .seo-link-list button{display:block;padding:11px 12px;border:1px solid var(--border,#e6e2da);border-radius:8px;background:transparent;color:inherit;text-align:left;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}
+#section-seo .seo-link-list a:hover,#section-seo .seo-link-list button:hover{border-color:#c9a45c;color:#9b783c}
+#section-seo .seo-empty{grid-column:1/-1;padding:20px;border:1px dashed var(--border,#ddd);border-radius:10px;color:var(--muted,#777);font-size:12px}
+@media(max-width:760px){#section-seo .seo-hero{align-items:flex-start;flex-direction:column}#section-seo .seo-audit-results,#section-seo .seo-tools-grid{grid-template-columns:1fr}}
