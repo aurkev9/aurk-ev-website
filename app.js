@@ -123,6 +123,42 @@ function renderProductDetail(product){
  setMeta('meta[property="og:url"]',"content",canonicalUrl);
  setMeta('meta[name="twitter:title"]',"content",document.title);
  setMeta('meta[name="twitter:description"]',"content",seoDescription);
+ setMeta('meta[property="og:type"]',"content","product");
+ setMeta('meta[name="twitter:card"]',"content","summary_large_image");
+ if(product.image_url){
+  setMeta('meta[property="og:image"]',"content",product.image_url);
+  setMeta('meta[name="twitter:image"]',"content",product.image_url);
+ }
+ const previousProductSchema=document.getElementById("productStructuredData");
+ if(previousProductSchema)previousProductSchema.remove();
+ const productSchema=document.createElement("script");
+ productSchema.id="productStructuredData";
+ productSchema.type="application/ld+json";
+ productSchema.textContent=JSON.stringify({
+  "@context":"https://schema.org",
+  "@type":"Product",
+  "name":product.name,
+  "description":seoDescription,
+  ...(product.image_url?{"image":[product.image_url]}:{}),
+  "brand":{"@type":"Brand","name":String(product.name||"").split(/\\s+/)[0]},
+  "url":canonicalUrl
+ });
+ document.head.appendChild(productSchema);
+ const previousBreadcrumbSchema=document.getElementById("productBreadcrumbStructuredData");
+ if(previousBreadcrumbSchema)previousBreadcrumbSchema.remove();
+ const breadcrumbSchema=document.createElement("script");
+ breadcrumbSchema.id="productBreadcrumbStructuredData";
+ breadcrumbSchema.type="application/ld+json";
+ breadcrumbSchema.textContent=JSON.stringify({
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":window.location.origin+"/"},
+   {"@type":"ListItem","position":2,"name":"Electric Scooters","item":window.location.origin+"/#collection"},
+   {"@type":"ListItem","position":3,"name":product.name,"item":canonicalUrl}
+  ]
+ });
+ document.head.appendChild(breadcrumbSchema);
  const gallery=[...new Set([product.image_url,...relatedProductImages(product)].filter(Boolean))];
  const productVideos=MODEL_MEDIA.filter(m=>m.model_type==='aurk'&&String(m.model_id)===String(product.id)&&m.media_type==='video');
  const image=gallery[0]||'';
