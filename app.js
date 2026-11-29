@@ -59,6 +59,24 @@ function renderProducts(filter=activeProductFilter,query=activeProductQuery,sort
  if(planSelect){const selected=planSelect.value;planSelect.innerHTML='<option value="">Select a scooter</option>'+PRODUCTS.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');if(PRODUCTS.some(p=>String(p.id)===selected))planSelect.value=selected;}
 }
 
+}
+// Paint a visible catalogue immediately, before the rest of the storefront initializes.
+renderProducts();
+// Load the authoritative catalogue independently; do not wait for optional media/reviews queries.
+(async()=>{
+ try{
+  const response=await fetch('/api/catalogue?refresh=1',{cache:'no-store',headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('Catalogue API returned '+response.status);
+  const catalogue=await response.json();
+  if(Array.isArray(catalogue)&&catalogue.length){
+   PRODUCTS=catalogue;
+   renderProducts();
+   window.dispatchEvent(new CustomEvent('aurk:catalogue-loaded',{detail:{count:catalogue.length}}));
+  }else{console.warn('Catalogue API returned no products.');}
+ }catch(error){console.error('AUR-K EV catalogue could not be loaded from the server.',error);}
+}
+)();
+
 function detailPrice(value){
  const raw=String(value??'').trim();
  const match=raw.match(/^\\s*(?:Rs\\.?|PKR)?\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*$/i);
