@@ -1993,3 +1993,34 @@ body.admin-body .studio-controls {
 #section-website-studio.studio-page-mode .studio-dashboard{display:none!important}
 @media(max-width:900px){#section-website-studio .studio-dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#section-website-studio .studio-dashboard-bottom{grid-template-columns:1fr}}
 @media(max-width:600px){#section-website-studio .studio-dashboard{padding:16px;gap:16px}#section-website-studio .studio-dashboard-welcome{flex-direction:column}#section-website-studio .studio-dashboard-stats{grid-template-columns:1fr}#section-website-studio .studio-dashboard-cards{grid-template-columns:1fr}#section-website-studio .studio-dashboard-card{min-height:125px}#section-website-studio .studio-dashboard-page-row{grid-template-columns:minmax(0,1fr) auto}#section-website-studio .studio-dashboard-page-row span{display:none}}
+
+/* AUR-K Professional Publishing Centre */
+#section-website-studio .studio-publishing-centre{display:grid;gap:16px;margin:0 0 20px;padding:20px;border:1px solid #79603b;border-radius:16px;background:linear-gradient(145deg,#29251e,#1b1c1f);color:#eee8dc;box-shadow:0 14px 36px #0002}
+#section-website-studio .studio-publishing-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+#section-website-studio .studio-publishing-head small,#section-website-studio .studio-publish-activity>small{color:#d0ad70;font-size:9px;font-weight:900;letter-spacing:1.7px}
+#section-website-studio .studio-publishing-head h3,#section-website-studio .studio-publish-activity h3{margin:5px 0;color:#f3ead9;font-size:18px}
+#section-website-studio .studio-publishing-head p,#section-website-studio .studio-publish-activity p{margin:0;color:#bdb5a7;font-size:11px;line-height:1.6}
+#section-website-studio .studio-publishing-state{padding:8px 11px;border:1px solid #655338;border-radius:30px;background:#30291f;color:#e6ca98;font-size:10px;font-weight:800}
+#section-website-studio .studio-publishing-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#section-website-studio .studio-publishing-actions button{display:grid;justify-items:start;gap:7px;min-height:112px;padding:13px;border:1px solid #45413a;border-radius:10px;background:#242528;color:#eee8dc;text-align:left;cursor:pointer}
+#section-website-studio .studio-publishing-actions button:hover{border-color:#b99558;background:#302b23}
+#section-website-studio .studio-publishing-actions button>span{color:#e4c58f;font-size:19px}
+#section-website-studio .studio-publishing-actions strong{font-size:11px}
+#section-website-studio .studio-publishing-actions small{color:#aaa397;font-size:9px;line-height:1.45}
+#section-website-studio .studio-publishing-bottom{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:10px}
+#section-website-studio .studio-publish-checklist,#section-website-studio .studio-publish-activity{padding:14px;border:1px solid #403d37;border-radius:10px;background:#202124}
+#section-website-studio .studio-publish-checklist .studio-dashboard-section-head h3{font-size:14px}
+#section-website-studio .studio-publish-checklist .studio-dashboard-section-head>span{color:#d7b77d;font-size:9px}
+#section-website-studio #studioPublishChecks{display:grid;gap:7px;margin-top:12px}
+#section-website-studio .studio-publish-check{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid #393833;border-radius:8px;background:#252629}
+#section-website-studio .studio-publish-check>b{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:#343d30;color:#a9d19f;font-size:12px}
+#section-website-studio .studio-publish-check.is-warning>b{background:#493626;color:#efc17c}
+#section-website-studio .studio-publish-check span{display:grid;gap:3px}
+#section-website-studio .studio-publish-check strong{color:#eee8dc;font-size:10px}
+#section-website-studio .studio-publish-check small{color:#aaa397;font-size:9px;line-height:1.4}
+#section-website-studio .studio-publish-activity{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+#section-website-studio .studio-publish-activity button{margin-top:auto;padding:8px 10px;border:1px solid #78603b;border-radius:7px;background:#342d22;color:#e6ca98;font-size:10px;font-weight:800;cursor:pointer}
+#section-website-studio .studio-publish-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:13px;border-top:1px solid #403d37;color:#c8c0b2;font-size:11px}
+#section-website-studio .studio-publish-footer button{padding:10px 14px;border:1px solid #b99558;border-radius:8px;background:#b99558;color:#171717;font-size:11px;font-weight:900;cursor:pointer}
+@media(max-width:900px){#section-website-studio .studio-publishing-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#section-website-studio .studio-publishing-bottom{grid-template-columns:1fr}}
+@media(max-width:560px){#section-website-studio .studio-publishing-centre{padding:14px}#section-website-studio .studio-publishing-head{flex-direction:column}#section-website-studio .studio-publishing-actions{grid-template-columns:1fr}#section-website-studio .studio-publishing-actions button{min-height:88px}#section-website-studio .studio-publish-footer{align-items:stretch;flex-direction:column}#section-website-studio .studio-publish-footer button{width:100%}}
