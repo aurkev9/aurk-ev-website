@@ -87,10 +87,22 @@ function highlightSelected(){
 }
 
 function decorationStyle(item){
- const style={position:"absolute",left:(Number(item.x)||0)+"px",top:(Number(item.y)||0)+"px",width:Math.max(1,Number(item.width)||120)+"px",height:Math.max(1,Number(item.height)||60)+"px",background:item.type==="line"?"transparent":(item.fill||"#c9a45c"),border:item.type==="line"?"0":((Number(item.borderWidth)||0)+"px solid "+(item.borderColor||"#111111")),borderRadius:item.type==="circle"?"50%":(item.type==="pill"?"999px":(Number(item.radius)||0)+"px"),opacity:String(Math.max(0,Math.min(1,Number(item.opacity??1)))),zIndex:String(item.zIndex||2),pointerEvents:"auto"};
+ const style={position:"absolute",left:(Number(item.x)||0)+"px",top:(Number(item.y)||0)+"px",width:Math.max(1,Number(item.width)||140)+"px",height:Math.max(1,Number(item.height)||90)+"px",background:item.type==="line"?"transparent":(item.fill||"#c9a45c"),border:item.type==="line"?"0":((Number(item.borderWidth)||0)+"px solid "+(item.borderColor||"#111111")),borderRadius:item.type==="circle"?"50%":item.type==="rounded-rectangle"||item.type==="pill"?"18px":(Number(item.radius)||0)+"px",opacity:String(Math.max(0,Math.min(1,Number(item.opacity??1)))),zIndex:String(item.zIndex||50),pointerEvents:"auto",boxSizing:"border-box"};
+ const polygons={triangle:"50% 0, 0 100%, 100% 100%", "right-triangle":"0 0, 0 100%, 100% 100%",diamond:"50% 0, 100% 50%, 50% 100%, 0 50%",pentagon:"50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%",hexagon:"25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%",heptagon:"50% 0, 89% 20%, 100% 62%, 72% 100%, 28% 100%, 0 62%, 11% 20%",octagon:"30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%",parallelogram:"25% 0, 100% 0, 75% 100%, 0 100%",trapezoid:"20% 0, 80% 0, 100% 100%, 0 100%",chevron:"0 0, 60% 0, 100% 50%, 60% 100%, 0 100%, 40% 50%",arrow:"0 30%, 62% 30%, 62% 0, 100% 50%, 62% 100%, 62% 70%, 0 70%", "double-arrow":"0 50%, 25% 0, 25% 30%, 75% 30%, 75% 0, 100% 50%, 75% 100%, 75% 70%, 25% 70%, 25% 100%",cross:"35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%",plus:"40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%",minus:"0 40%, 100% 40%, 100% 60%, 0 60%",burst:"50% 0, 60% 28%, 88% 10%, 78% 38%, 100% 50%, 78% 62%, 88% 90%, 60% 72%, 50% 100%, 40% 72%, 12% 90%, 22% 62%, 0 50%, 22% 38%, 12% 10%, 40% 28%",shield:"50% 0, 100% 18%, 90% 70%, 50% 100%, 10% 70%, 0 18%",lightning:"55% 0, 18% 55%, 43% 55%, 30% 100%, 82% 38%, 56% 38%",teardrop:"50% 0, 100% 60%, 95% 82%, 80% 96%, 50% 100%, 20% 96%, 5% 82%, 0 60%"};
  if(item.type==="line"){style.height="0px";style.borderTop=(Number(item.borderWidth)||3)+"px solid "+(item.borderColor||item.fill||"#c9a45c");}
- if(item.type==="triangle")style.clipPath="polygon(50% 0, 0 100%, 100% 100%)";
- if(item.type==="diamond")style.clipPath="polygon(50% 0, 100% 50%, 50% 100%, 0 50%)";
+ if(item.type==="circle")style.borderRadius="50%";
+ if(item.type==="ellipse")style.borderRadius="50%";
+ if(item.type==="ring"){style.background="transparent";style.borderRadius="50%";style.borderWidth=Math.max(2,Number(item.borderWidth)||8)+"px";}
+ if(item.type==="star"||item.type==="star-6"||item.type==="star-8"){const n=item.type==="star"?5:item.type==="star-6"?6:8;const pts=[];for(let k=0;k<n*2;k++){const a=-Math.PI/2+k*Math.PI/n,r=k%2?34:50;pts.push((50+Math.cos(a)*r)+"% "+(50+Math.sin(a)*r)+"%");}style.clipPath="polygon("+pts.join(",")+")";}
+ if(polygons[item.type])style.clipPath="polygon("+polygons[item.type]+")";
+ if(item.type==="heart")style.clipPath="path('M 50 90 C 10 60 0 35 18 15 C 32 0 47 8 50 22 C 58 2 80 2 92 18 C 110 45 85 70 50 90 Z')";
+ if(item.type==="cloud")style.clipPath="path('M 22 75 C -5 70 0 40 22 38 C 25 8 60 5 70 30 C 100 20 112 65 82 75 Z')";
+ if(item.type==="speech-bubble")style.clipPath="polygon(0 0,100% 0,100% 75%,65% 75%,50% 100%,42% 75%,0 75%)";
+ if(item.type==="moon")style.clipPath="path('M 75 5 C 20 0 0 65 40 90 C 5 45 45 0 75 5 Z')";
+ if(item.type==="bracket")style.clipPath="polygon(35% 0,100% 0,100% 15%,50% 15%,50% 85%,100% 85%,100% 100%,35% 100%)";
+ if(item.type==="wave")style.clipPath="polygon(0 30%,20% 10%,40% 30%,60% 10%,80% 30%,100% 10%,100% 55%,80% 75%,60% 55%,40% 75%,20% 55%,0 75%)";
+ if(item.type==="cylinder")style.borderRadius="50% / 12%";
+ if(item.type==="pie")style.clipPath="circle(50% at 50% 50%)";
  return style;
 }
 function renderStudioDecorations(doc){
@@ -98,7 +110,7 @@ function renderStudioDecorations(doc){
  doc.querySelectorAll("[data-studio-decoration-id]").forEach(el=>el.remove());
  (draft.decorations||[]).forEach(item=>{
   let anchor;try{anchor=doc.querySelector(item.anchor);}catch{return;}if(!anchor)return;
-  if(doc.defaultView.getComputedStyle(anchor).position==="static")anchor.style.position="relative";
+  if(anchor===doc.body){doc.body.style.position="relative";doc.body.style.minHeight=Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight)+"px";}else if(doc.defaultView.getComputedStyle(anchor).position==="static")anchor.style.position="relative";
   const shape=doc.createElement("div");shape.dataset.studioDecorationId=item.id;
   Object.assign(shape.style,decorationStyle(item),{boxSizing:"border-box",cursor:"move",touchAction:"none"});
   if(selectedDecorationId===item.id){
@@ -108,6 +120,14 @@ function renderStudioDecorations(doc){
    shape.append(handle);
   }
   anchor.append(shape);
+  shape.addEventListener("pointerdown",event=>{
+   if(event.target?.dataset?.studioResizeHandle==="true")return;
+   event.preventDefault();event.stopPropagation();selectedDecorationId=item.id;
+   const startX=event.clientX,startY=event.clientY,baseX=Number(item.x)||0,baseY=Number(item.y)||0;
+   const move=e=>{item.x=Math.max(0,Math.round(baseX+e.clientX-startX));item.y=Math.max(0,Math.round(baseY+e.clientY-startY));shape.style.left=item.x+"px";shape.style.top=item.y+"px";$("studioDecorationX").value=item.x;$("studioDecorationY").value=item.y;};
+   const up=()=>{doc.defaultView.removeEventListener("pointermove",move);doc.defaultView.removeEventListener("pointerup",up);populateDecorationControls(item);setStatus("Shape moved. Save draft to keep its new position.");};
+   doc.defaultView.addEventListener("pointermove",move);doc.defaultView.addEventListener("pointerup",up,{once:true});
+  });
  });
 }
 function highlightDecoration(){renderStudioDecorations(frame.contentDocument);}
@@ -123,14 +143,10 @@ function populateDecorationControls(item){
  $("studioDecorationControls").hidden=false;$("studioElementControls").hidden=true;
 }
 async function addStudioDecoration(type){
- if(!selectedSelector){setStatus("First click the image or section in the preview, then choose a shape.",true);return;}
- const doc=frame.contentDocument,selected=doc?.querySelector(selectedSelector);
- if(!selected){setStatus("Select the image or section again.",true);return;}
- const anchor=selected.tagName==="IMG"?(selected.parentElement||selected):(selected.matches("section,header,footer,main,nav,article,div")?selected:(selected.closest("section,header,footer,main,nav,article")||selected.parentElement));
- if(!anchor){setStatus("Select an image or visible section first.",true);return;}
- const item={id:"shape-"+crypto.randomUUID(),type,anchor:selectorFor(anchor),x:24,y:24,width:type==="line"?180:120,height:type==="line"?0:70,fill:"#c9a45c",borderColor:"#171717",borderWidth:type==="line"?3:0,radius:10,opacity:1,zIndex:20};
+ const doc=frame.contentDocument;if(!doc?.body){setStatus("Preview is still loading. Try again in a moment.",true);return;}
+ const item={id:"shape-"+crypto.randomUUID(),type,anchor:"body",x:Math.max(24,Math.round((doc.defaultView.scrollX||0)+70)),y:Math.max(24,Math.round((doc.defaultView.scrollY||0)+90)),width:type==="line"?180:140,height:type==="line"?0:90,fill:"#c9a45c",borderColor:"#171717",borderWidth:type==="line"?3:0,radius:10,opacity:1,zIndex:50};
  draft.decorations.push(item);selectedDecorationId=item.id;selectedSelector="";
- renderStudioDecorations(doc);populateDecorationControls(item);setStatus("Shape added over the selected image/section. Saving…");await saveDraft(false);
+ renderStudioDecorations(doc);populateDecorationControls(item);setStatus("Shape added to the page. Drag it anywhere, then save your draft.");
 }
 function updateStudioDecoration(){
  const item=draft.decorations.find(x=>x.id===selectedDecorationId);if(!item)return;
