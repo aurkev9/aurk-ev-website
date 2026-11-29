@@ -2,6 +2,14 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 const FALLBACK=[{id:1,name:"ROADKING R99 PRO",category:"premium",tag:"FEATURED MODEL",price_text:"Ask for price",description:"A bold electric ride for confident everyday journeys.",image_url:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80"},{id:2,name:"ROADKING RAPTOR",category:"premium",tag:"PERFORMANCE STYLE",price_text:"Ask for price",description:"Stand out with a striking design and electric convenience.",image_url:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80"},{id:3,name:"AUR-K CITY SERIES",category:"commuter",tag:"CITY COMMUTE",price_text:"Ask for price",description:"A practical choice for your everyday city routine.",image_url:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80"}];
 const WHATSAPP_NUMBER="923239661747";let PRODUCTS=FALLBACK,cart=[];let PRODUCT_IMAGES=[];let MODEL_MEDIA=[];let supabase=null;const grid=document.getElementById('productGrid');
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const PRODUCT_THUMBNAILS=new Set(["ROADKING-PANTHER.jpg","ROADKING-BESTIE.jpg","ROADKING-CANDY.jpg","ROADKING-GEN-BETA.jpg","ROADKING-IBRA.jpg","ROADKING-K9.jpg","ROADKING-K9-PRO.jpg","ROADKING-MUSO.jpg","ROADKING-R99-PRO.jpg","ROADKING-RAPTOR.jpg","ROADKING-RK-100E.jpg","ROADKING-RK-125E.jpg","ROADKING-RK-70E.jpg"]);
+function productThumbnailUrl(url){
+ if(!url)return "";
+ const marker="/website-images/",at=url.lastIndexOf(marker);
+ if(at<0)return url;
+ const base=url.slice(at+marker.length),candidate=base.replace(/\.(?:png|webp)$/i,".jpg");
+ return PRODUCT_THUMBNAILS.has(candidate)?url.slice(0,at+marker.length)+candidate:url;
+}
 function productSpecs(value){
  if(!value)return [];
  let parts=[];
@@ -35,7 +43,7 @@ function renderProducts(filter=activeProductFilter,query=activeProductQuery,sort
   const featured=p.featured===true||p.featured==='true';
   return `<article class="product-card product-card-luxury">
    <div class="product-photo product-photo-luxury">
-    <img loading="lazy" decoding="async" fetchpriority="low" src="${esc(p.image_url||'')}" alt="${esc(p.name)} electric scooter">
+    <img loading="lazy" decoding="async" fetchpriority="low" src="${esc(productThumbnailUrl(p.image_url||''))}" alt="${esc(p.name)} electric scooter">
     <span class="product-tag">${esc(featured?'FEATURED MODEL':(p.tag||'AUR-K EV'))}</span>
     <span class="product-photo-mark">AUR-K EV</span>
    </div>
@@ -108,7 +116,7 @@ function recommendedProducts(product){
 function recommendedProductsMarkup(product){
  const items=recommendedProducts(product);
  if(!items.length)return '';
- return '<section class="detail-recommendations"><div class="detail-recommendations-heading"><div><p class="eyebrow">KEEP EXPLORING</p><h2>You may also like</h2></div><a href="/#collection">View all scooters ↗</a></div><div class="detail-recommendation-grid">'+items.map(p=>'<article class="detail-recommendation-card"><a href="?product='+encodeURIComponent(p.id)+'"><div class="detail-recommendation-photo">'+(p.image_url?'<img loading="lazy" decoding="async" fetchpriority="low" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+' electric scooter">':'')+'</div><div class="detail-recommendation-copy"><b>'+esc(p.name)+'</b><span>'+esc(p.price_text||'Ask for price')+'</span><em>Explore model ↗</em></div></a></article>').join('')+'</div></section>';
+ return '<section class="detail-recommendations"><div class="detail-recommendations-heading"><div><p class="eyebrow">KEEP EXPLORING</p><h2>You may also like</h2></div><a href="/#collection">View all scooters ↗</a></div><div class="detail-recommendation-grid">'+items.map(p=>'<article class="detail-recommendation-card"><a href="?product='+encodeURIComponent(p.id)+'"><div class="detail-recommendation-photo">'+(p.image_url?'<img loading="lazy" decoding="async" fetchpriority="low" src="'+esc(productThumbnailUrl(p.image_url))+'" alt="'+esc(p.name)+' electric scooter">':'')+'</div><div class="detail-recommendation-copy"><b>'+esc(p.name)+'</b><span>'+esc(p.price_text||'Ask for price')+'</span><em>Explore model ↗</em></div></a></article>').join('')+'</div></section>';
 }
 function renderProductDetail(product){
  const page=document.getElementById('productDetailPage');
@@ -425,7 +433,7 @@ function aurkCompareValue(p,key){
  const m=spec.match(patterns[key]);return m?m[0].trim():'Not provided';
 }
 function allCompareScooters(){
- const aurk=PRODUCTS.map(p=>({kind:'aurk',id:p.id,brand:'AUR-K EV',name:p.name,image_url:p.image_url,media:MODEL_MEDIA.filter(m=>m.model_type==='aurk'&&String(m.model_id)===String(p.id)),price_text:p.price_text,battery:aurkCompareValue(p,'battery'),motor:aurkCompareValue(p,'motor'),range:aurkCompareValue(p,'range'),speed:aurkCompareValue(p,'speed'),warranty:aurkCompareValue(p,'warranty')}));
+ const aurk=PRODUCTS.map(p=>({kind:'aurk',id:p.id,brand:'AUR-K EV',name:p.name,image_url:productThumbnailUrl(p.image_url),media:MODEL_MEDIA.filter(m=>m.model_type==='aurk'&&String(m.model_id)===String(p.id)),price_text:p.price_text,battery:aurkCompareValue(p,'battery'),motor:aurkCompareValue(p,'motor'),range:aurkCompareValue(p,'range'),speed:aurkCompareValue(p,'speed'),warranty:aurkCompareValue(p,'warranty')}));
  const others=competitorScooters.map(p=>({kind:'competitor',id:p.id,brand:p.company_name,name:p.model_name,image_url:p.image_url,media:MODEL_MEDIA.filter(m=>m.model_type==='competitor'&&String(m.model_id)===String(p.id)),price_text:p.price_text,battery:p.battery||'Not provided',motor:p.motor_w?Number(p.motor_w).toLocaleString()+' W':'Not provided',range:p.range_km?p.range_km+' km':'Not provided',speed:p.top_speed_kmh?p.top_speed_kmh+' km/h':'Not provided',warranty:p.warranty_text||'Not provided'}));
  return [...aurk,...others];
 }
