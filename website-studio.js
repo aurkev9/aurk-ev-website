@@ -132,7 +132,13 @@ function renderStudioDecorations(doc){
   }
   anchor.append(shape);
   shape.addEventListener("pointerdown",event=>{
-   if(event.target?.dataset?.studioResizeHandle==="true")return;
+   if(event.target?.dataset?.studioResizeHandle==="true"){
+    event.preventDefault();event.stopPropagation();selectedDecorationId=item.id;
+    const sx=event.clientX,sy=event.clientY,bw=Number(item.width)||140,bh=Number(item.height)||90;
+    const resize=e=>{item.width=Math.max(24,Math.round(bw+e.clientX-sx));item.height=Math.max(24,Math.round(bh+e.clientY-sy));shape.style.width=item.width+"px";shape.style.height=item.height+"px";$("studioDecorationWidth").value=item.width;$("studioDecorationHeight").value=item.height;};
+    const done=()=>{doc.defaultView.removeEventListener("pointermove",resize);doc.defaultView.removeEventListener("pointerup",done);populateDecorationControls(item);recordStudioHistory();setStatus("Element resized. Save draft to keep the change.");};
+    doc.defaultView.addEventListener("pointermove",resize);doc.defaultView.addEventListener("pointerup",done,{once:true});return;
+   }
    event.preventDefault();event.stopPropagation();selectedDecorationId=item.id;
    const startX=event.clientX,startY=event.clientY,baseX=Number(item.x)||0,baseY=Number(item.y)||0;
    const move=e=>{item.x=Math.max(0,Math.round(baseX+e.clientX-startX));item.y=Math.max(0,Math.round(baseY+e.clientY-startY));shape.style.left=item.x+"px";shape.style.top=item.y+"px";$("studioDecorationX").value=item.x;$("studioDecorationY").value=item.y;};
