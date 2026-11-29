@@ -1797,3 +1797,12 @@ body.admin-body .studio-controls {
 /* Responsive viewport lab */
 .studio-viewport-tools{display:flex;align-items:end;gap:9px;flex-wrap:wrap;padding:9px 12px;background:#faf8f3;border-bottom:1px solid #eee8dc}.studio-viewport-tools label{display:grid;gap:4px;font-size:9px;font-weight:800;color:#625846}.studio-viewport-tools select{height:32px;min-width:150px;padding:0 8px;border:1px solid #ded5c5;border-radius:6px;background:#fff;font:inherit;font-size:10px}.studio-width-control{min-width:150px;flex:1}.studio-width-control strong{font-size:10px;color:#98763c}.studio-width-control input{width:100%;accent-color:#b18c4b}.studio-viewport-tools button{min-height:32px;padding:6px 9px;font-size:9px}.studio-responsive-result{margin:0;padding:7px 12px;background:#f7f4ed;color:#6b6254;font-size:10px;line-height:1.5}.studio-frame-wrap iframe{max-width:none!important}
 @media(max-width:760px){.studio-viewport-tools{align-items:stretch}.studio-viewport-tools>label{flex:1;min-width:120px}.studio-viewport-tools button{flex:1}}
+
+/* Mobile-only controls in Website Studio */
+.studio-mobile-editor{display:grid;gap:10px;padding:13px;border:1px solid #d9c79e;border-radius:10px;background:#fbf6eb}
+.studio-mobile-editor>strong{font-size:12px;color:#604a25}
+.studio-mobile-editor>p{margin:0;color:#776b58;font-size:10px;line-height:1.5}
+.studio-mobile-editor label{display:grid;gap:6px;min-width:0;font-size:10px;font-weight:800;color:#5d5549}
+.studio-mobile-editor input:not([type=checkbox]),.studio-mobile-editor select{width:100%;min-height:38px;padding:7px 9px;border:1px solid #ded5c6;border-radius:7px;background:#fff;font:inherit;font-size:11px}
+.studio-mobile-editor .studio-mobile-check{display:flex;align-items:center;gap:8px}
+.studio-mobile-editor .studio-mobile-check input{accent-color:#b18b48}
