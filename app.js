@@ -128,6 +128,15 @@ function renderProductDetail(product){
  if(!page||!content)return;
  if(main)main.hidden=true;
  page.hidden=false;
+ // Product detail hides the homepage sections, so header section links must return
+ // to the homepage before targeting their anchors instead of pointing at hidden nodes.
+ const siteNav=document.getElementById('nav');
+ siteNav?.querySelectorAll('a[href^="#"]').forEach(link=>{
+  link.setAttribute('href','/'+link.getAttribute('href'));
+ });
+ const brandLink=document.querySelector('.site-header .brand');
+ if(brandLink)brandLink.setAttribute('href','/');
+
  if(!product){
   content.innerHTML='<a class="detail-back-link" href="/">← Back to all scooters</a><div class="detail-not-found"><p class="eyebrow">AUR-K EV COLLECTION</p><h1>We could not find this scooter.</h1><p>The product may have been removed or its link may have changed.</p><a class="detail-primary-btn" href="/">Browse all scooters</a></div>';
   return;
