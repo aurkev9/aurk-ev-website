@@ -1760,3 +1760,11 @@ body.admin-body .studio-controls {
 .studio-layer-action{flex:0 0 25px;width:25px;height:27px;border:1px solid #e8e1d5;border-radius:6px;background:#fff;color:#655b4c;font-size:11px;cursor:pointer}
 .studio-layer-action:hover{background:#f3ecdf}
 @media(max-width:700px){.studio-layers-heading{flex-wrap:wrap}.studio-layer-row{gap:2px}.studio-layer-action{flex-basis:23px;width:23px}}
+
+/* Website Studio alignment and grid tools */
+.studio-align-tools{display:grid;gap:8px;padding:10px;border:1px solid #eee7da;border-radius:9px;background:#faf8f3}
+.studio-align-tools>strong{font-size:11px;color:#3c352b}
+.studio-align-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.studio-align-grid .outline-btn{min-width:0;padding:7px 5px;font-size:9px;white-space:normal}
+.studio-snap-toggle{display:flex;align-items:center;gap:7px;font-size:10px;color:#6e6558;cursor:pointer}
+.studio-snap-toggle input{accent-color:#b18b48}
