@@ -672,10 +672,34 @@ function moveSection(direction){
  if(direction<0)node.parentElement.insertBefore(node,sibling);else node.parentElement.insertBefore(sibling,node);
  draft.sectionOrder=[...doc.querySelectorAll("main > section[id]")].map(n=>"#"+CSS.escape(n.id));populateControls(node);setStatus("Section order changed. Save draft to keep it.");
 }
+let studioViewportWidth=390;
+function applyStudioViewport(width){
+ studioViewportWidth=Math.max(320,Math.min(1920,Number(width)||390));
+ const wrap=$("studioFrameWrap"),frame=$("studioPreviewFrame"),range=$("studioViewportWidth"),label=$("studioViewportWidthValue");
+ if(!wrap||!frame)return;
+ wrap.dataset.device=studioViewportWidth<=600?"mobile":studioViewportWidth<=1100?"tablet":"desktop";
+ frame.style.setProperty("width",studioViewportWidth+"px","important");
+ frame.style.setProperty("max-width","none","important");
+ frame.style.setProperty("flex","0 0 "+studioViewportWidth+"px","important");
+ if(range)range.value=String(studioViewportWidth);
+ if(label)label.textContent=studioViewportWidth+"px";
+ document.querySelectorAll(".studio-device").forEach(b=>b.classList.toggle("active",(b.dataset.device==="mobile"&&studioViewportWidth<=600)||(b.dataset.device==="tablet"&&studioViewportWidth>600&&studioViewportWidth<=1100)||(b.dataset.device==="desktop"&&studioViewportWidth>1100)));
+}
 document.querySelectorAll(".studio-device").forEach(button=>button.addEventListener("click",()=>{
- document.querySelectorAll(".studio-device").forEach(b=>b.classList.toggle("active",b===button));
- $("studioFrameWrap").dataset.device=button.dataset.device;
+ const widths={desktop:1440,tablet:820,mobile:390};applyStudioViewport(widths[button.dataset.device]||390);
+ const preset=$("studioViewportPreset");if(preset)preset.value=String(widths[button.dataset.device]||390);
 }));
+$("studioViewportPreset")?.addEventListener("change",e=>{if(e.target.value!=="custom")applyStudioViewport(Number(e.target.value));});
+$("studioViewportWidth")?.addEventListener("input",e=>{const preset=$("studioViewportPreset");if(preset)preset.value="custom";applyStudioViewport(e.target.value);});
+$("studioRotateViewport")?.addEventListener("click",()=>{const next=studioViewportWidth<=600?844:390;applyStudioViewport(next);const preset=$("studioViewportPreset");if(preset)preset.value=String(next);});
+$("studioCheckResponsive")?.addEventListener("click",()=>{
+ const doc=frame.contentDocument,body=doc?.body,root=doc?.documentElement,result=$("studioResponsiveResult");
+ if(!body||!root){if(result)result.textContent="Preview is still loading. Try again in a moment.";return;}
+ const overflow=Math.max(body.scrollWidth,root.scrollWidth)-Math.max(body.clientWidth,root.clientWidth);
+ const issues=[...doc.querySelectorAll("body *")].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>root.clientWidth+2&&getComputedStyle(el).position!=="absolute"&&getComputedStyle(el).position!=="fixed";}).slice(0,4);
+ if(result)result.textContent=overflow>2||issues.length?"Potential horizontal overflow detected at "+studioViewportWidth+"px. Review wide content, images or fixed-width sections.":"No obvious horizontal overflow detected at "+studioViewportWidth+"px. Check spacing and text visually as well.";
+});
+applyStudioViewport(390);
 frame?.addEventListener("load",()=>{attachPreviewEditor();});
 document.querySelector('[data-view="website-studio"]')?.addEventListener("click",()=>loadStudio());
 
