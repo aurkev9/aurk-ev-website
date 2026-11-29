@@ -106,6 +106,23 @@ function renderProductDetail(product){
   content.innerHTML='<a class="detail-back-link" href="/">← Back to all scooters</a><div class="detail-not-found"><p class="eyebrow">AUR-K EV COLLECTION</p><h1>We could not find this scooter.</h1><p>The product may have been removed or its link may have changed.</p><a class="detail-primary-btn" href="/">Browse all scooters</a></div>';
   return;
  }
+ const canonicalUrl=window.location.origin+window.location.pathname+"?product="+encodeURIComponent(product.id);
+ const seoDescription=String(product.description||("Explore "+product.name+" electric scooter at AUR-K EV Bike Experts in Faisalabad, Pakistan. View features, specifications and contact our showroom.")).replace(/\\s+/g," ").trim().slice(0,160);
+ document.title=product.name+" | AUR-K EV Electric Scooters Faisalabad";
+ const setMeta=(selector,attribute,value)=>{
+  let tag=document.head.querySelector(selector);
+  if(!tag){tag=document.createElement("meta");const match=selector.match(/\\[([^=]+)=/);if(match)tag.setAttribute(match[1],selector.match(/="([^"]+)"/)?.[1]||"");document.head.appendChild(tag);}
+  tag.setAttribute(attribute,value);
+ };
+ let canonical=document.head.querySelector('link[rel="canonical"]');
+ if(!canonical){canonical=document.createElement("link");canonical.rel="canonical";document.head.appendChild(canonical);}
+ canonical.href=canonicalUrl;
+ setMeta('meta[name="description"]',"content",seoDescription);
+ setMeta('meta[property="og:title"]',"content",document.title);
+ setMeta('meta[property="og:description"]',"content",seoDescription);
+ setMeta('meta[property="og:url"]',"content",canonicalUrl);
+ setMeta('meta[name="twitter:title"]',"content",document.title);
+ setMeta('meta[name="twitter:description"]',"content",seoDescription);
  const gallery=[...new Set([product.image_url,...relatedProductImages(product)].filter(Boolean))];
  const productVideos=MODEL_MEDIA.filter(m=>m.model_type==='aurk'&&String(m.model_id)===String(product.id)&&m.media_type==='video');
  const image=gallery[0]||'';
