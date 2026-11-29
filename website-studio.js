@@ -143,9 +143,9 @@ function renderStudioDecorations(doc){
     doc.defaultView.addEventListener("pointermove",resize);doc.defaultView.addEventListener("pointerup",done,{once:true});return;
    }
    event.preventDefault();event.stopPropagation();selectedDecorationId=item.id;
-   const startX=event.clientX,startY=event.clientY,baseX=Number(item.x)||0,baseY=Number(item.y)||0;
-   const move=e=>{item.x=Math.max(0,Math.round(baseX+e.clientX-startX));item.y=Math.max(0,Math.round(baseY+e.clientY-startY));shape.style.left=item.x+"px";shape.style.top=item.y+"px";$("studioDecorationX").value=item.x;$("studioDecorationY").value=item.y;};
-   const up=()=>{doc.defaultView.removeEventListener("pointermove",move);doc.defaultView.removeEventListener("pointerup",up);populateDecorationControls(item);setStatus("Shape moved. Save draft to keep its new position.");};
+   const startX=event.clientX,startY=event.clientY,group=(selectedDecorationIds.includes(item.id)&&selectedDecorationIds.length>1?selectedDecorationIds:[item.id]).map(id=>draft.decorations.find(x=>x.id===id)).filter(x=>x&&!x.locked).map(x=>({item:x,x:Number(x.x)||0,y:Number(x.y)||0}));
+   const move=e=>{const dx=e.clientX-startX,dy=e.clientY-startY;group.forEach(entry=>{entry.item.x=Math.max(0,Math.round(entry.x+dx));entry.item.y=Math.max(0,Math.round(entry.y+dy));const el=doc.querySelector('[data-studio-decoration-id="'+entry.item.id+'"]');if(el){el.style.left=entry.item.x+"px";el.style.top=entry.item.y+"px";}});$("studioDecorationX").value=item.x;$("studioDecorationY").value=item.y;};
+   const up=()=>{doc.defaultView.removeEventListener("pointermove",move);doc.defaultView.removeEventListener("pointerup",up);populateDecorationControls(item);renderStudioLayers();recordStudioHistory();setStatus(group.length>1?"Selected objects moved together. Save draft to keep the change.":"Shape moved. Save draft to keep its new position.");};
    doc.defaultView.addEventListener("pointermove",move);doc.defaultView.addEventListener("pointerup",up,{once:true});
   });
  });
@@ -191,7 +191,7 @@ function renderStudioLayers(){
   root.append(row);
  });
 }
-function selectStudioLayer(id){selectedDecorationId=id;selectedDecorationIds=[id];const item=draft.decorations.find(x=>x.id===id);if(!item)return;populateDecorationControls(item);renderStudioDecorations(frame.contentDocument);renderStudioLayers();}
+function selectStudioLayer(id){selectedDecorationId=id;if(!selectedDecorationIds.includes(id)||selectedDecorationIds.length<2)selectedDecorationIds=[id];const item=draft.decorations.find(x=>x.id===id);if(!item)return;populateDecorationControls(item);renderStudioDecorations(frame.contentDocument);renderStudioLayers();}
 
 function updateStudioDecoration(){
  const item=draft.decorations.find(x=>x.id===selectedDecorationId);if(!item)return;
