@@ -59,7 +59,6 @@ function renderProducts(filter=activeProductFilter,query=activeProductQuery,sort
  if(planSelect){const selected=planSelect.value;planSelect.innerHTML='<option value="">Select a scooter</option>'+PRODUCTS.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');if(PRODUCTS.some(p=>String(p.id)===selected))planSelect.value=selected;}
 }
 
-}
 // Paint a visible catalogue immediately, before the rest of the storefront initializes.
 renderProducts();
 // Load the authoritative catalogue independently; do not wait for optional media/reviews queries.
