@@ -62,6 +62,7 @@ function renderProducts(filter=activeProductFilter,query=activeProductQuery,sort
   </article>`;
  }).join('');
  if(!visible.length)grid.innerHTML='<p class="product-empty">No scooters are listed in this category yet. Please contact our showroom for assistance.</p>';
+ grid.dataset.aurkModuleReady='true';
  const planSelect=document.getElementById('planProduct');
  if(planSelect){const selected=planSelect.value;planSelect.innerHTML='<option value="">Select a scooter</option>'+PRODUCTS.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');if(PRODUCTS.some(p=>String(p.id)===selected))planSelect.value=selected;}
 }
