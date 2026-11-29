@@ -2,12 +2,12 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 const FALLBACK=[{id:1,name:"ROADKING R99 PRO",category:"premium",tag:"FEATURED MODEL",price_text:"Ask for price",description:"A bold electric ride for confident everyday journeys.",image_url:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80"},{id:2,name:"ROADKING RAPTOR",category:"premium",tag:"PERFORMANCE STYLE",price_text:"Ask for price",description:"Stand out with a striking design and electric convenience.",image_url:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80"},{id:3,name:"AUR-K CITY SERIES",category:"commuter",tag:"CITY COMMUTE",price_text:"Ask for price",description:"A practical choice for your everyday city routine.",image_url:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80"}];
 const WHATSAPP_NUMBER="923239661747";let PRODUCTS=FALLBACK,cart=[];let PRODUCT_IMAGES=[];let MODEL_MEDIA=[];let supabase=null;const grid=document.getElementById('productGrid');
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-const PRODUCT_THUMBNAILS=new Set(["ROADKING-PANTHER.jpg","ROADKING-BESTIE.jpg","ROADKING-CANDY.jpg","ROADKING-GEN-BETA.jpg","ROADKING-IBRA.jpg","ROADKING-K9.jpg","ROADKING-K9-PRO.jpg","ROADKING-MUSO.jpg","ROADKING-R99-PRO.jpg","ROADKING-RAPTOR.jpg","ROADKING-RK-100E.jpg","ROADKING-RK-125E.jpg","ROADKING-RK-70E.jpg"]);
+const PRODUCT_THUMBNAILS=new Set(["ROADKING-PANTHER.webp","ROADKING-BESTIE.webp","ROADKING-CANDY.webp","ROADKING-GEN-BETA.webp","ROADKING-IBRA.webp","ROADKING-K9.webp","ROADKING-K9-PRO.webp","ROADKING-MUSO.webp","ROADKING-R99-PRO.webp","ROADKING-RAPTOR.webp","ROADKING-RK-100E.webp","ROADKING-RK-125E.webp","ROADKING-RK-70E.webp"]);
 function productThumbnailUrl(url){
  if(!url)return "";
  const marker="/website-images/",at=url.lastIndexOf(marker);
  if(at<0)return url;
- const base=url.slice(at+marker.length),candidate=base.replace(/\.(?:png|webp)$/i,".jpg");
+ const base=url.slice(at+marker.length),candidate=base.replace(/\.(?:png|jpe?g|webp)$/i,".webp");
  return PRODUCT_THUMBNAILS.has(candidate)?url.slice(0,at+marker.length)+candidate:url;
 }
 function productSpecs(value){
