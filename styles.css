@@ -1806,3 +1806,149 @@ body.admin-body .studio-controls {
 .studio-mobile-editor input:not([type=checkbox]),.studio-mobile-editor select{width:100%;min-height:38px;padding:7px 9px;border:1px solid #ded5c6;border-radius:7px;background:#fff;font:inherit;font-size:11px}
 .studio-mobile-editor .studio-mobile-check{display:flex;align-items:center;gap:8px}
 .studio-mobile-editor .studio-mobile-check input{accent-color:#b18b48}
+
+
+/* AUR-K Studio — three-panel premium dark workspace */
+#section-website-studio .studio-workbench{
+ display:grid!important;
+ grid-template-columns:224px minmax(420px,1fr) minmax(300px,360px)!important;
+ grid-template-areas:"notice notice notice" "navigation canvas properties";
+ gap:14px!important;
+ align-items:start;
+}
+#section-website-studio .studio-editor-notice{grid-area:notice}
+#section-website-studio .studio-quick-nav{
+ grid-area:navigation;grid-column:1;grid-row:2;
+ position:sticky!important;top:14px!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:5px!important;overflow:visible!important;
+ padding:13px!important;margin:0!important;
+ background:linear-gradient(180deg,#1c1d20,#151618)!important;
+ border:1px solid #383632!important;border-radius:14px!important;
+ box-shadow:0 14px 34px #0003!important;
+}
+#section-website-studio .studio-quick-nav:before{
+ content:"STUDIO WORKSPACE";display:block;padding:4px 9px 10px;
+ color:#c7a66a;font-size:9px;font-weight:900;letter-spacing:1.6px;
+}
+#section-website-studio .studio-quick-nav a{
+ display:flex;align-items:center;min-height:39px;padding:10px 11px!important;
+ border:1px solid transparent;border-radius:8px;color:#c6c2b9!important;
+ font-size:11px;font-weight:750;white-space:normal;
+}
+#section-website-studio .studio-quick-nav a:first-child,
+#section-website-studio .studio-quick-nav a[aria-current=page]{
+ background:#393126!important;border-color:#705a35!important;color:#f0d8a8!important;
+}
+#section-website-studio .studio-quick-nav a:hover{background:#2a2926!important;color:#f5e8cf!important}
+#section-website-studio .studio-preview-area{
+ grid-area:canvas;grid-column:2;grid-row:2;min-width:0;
+ overflow:hidden;background:#202124!important;border-color:#3a3936!important;
+ box-shadow:0 16px 40px #0003!important;
+}
+#section-website-studio .studio-preview-toolbar{
+ display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+ background:#1b1c1f!important;border-color:#393835!important;color:#eee8dc!important;
+}
+#section-website-studio .studio-preview-toolbar strong{color:#f0e8d9}
+#section-website-studio .studio-preview-page-picker{color:#c7bda9}
+#section-website-studio .studio-preview-page-picker select,
+#section-website-studio .studio-viewport-tools select{
+ background:#292a2d!important;border-color:#4a4842!important;color:#eee!important;
+}
+#section-website-studio .studio-device{
+ background:#292a2d!important;border:1px solid #484640!important;color:#c9c4b9!important;
+}
+#section-website-studio .studio-device.active{
+ background:#b99558!important;border-color:#b99558!important;color:#171717!important;
+}
+#section-website-studio .studio-viewport-tools{
+ background:#242528!important;border-color:#393835!important;
+}
+#section-website-studio .studio-viewport-tools label{color:#c9c2b4}
+#section-website-studio .studio-width-control strong{color:#e0c18a}
+#section-website-studio .studio-frame-wrap{background:#303135!important}
+#section-website-studio .studio-responsive-result{
+ background:#1b1c1f!important;color:#c8c1b4!important;border-top:1px solid #393835;
+}
+#section-website-studio .studio-controls{
+ grid-area:properties;grid-column:3;grid-row:2;
+ position:sticky!important;top:14px!important;max-height:calc(100vh - 28px)!important;
+ overflow:auto!important;padding:17px!important;
+ background:linear-gradient(180deg,#202124,#191a1c)!important;
+ border:1px solid #3a3936!important;border-radius:14px!important;
+ color:#eee8dc!important;box-shadow:0 16px 40px #0003!important;
+}
+#section-website-studio .studio-control-heading h3{color:#f2eadb!important}
+#section-website-studio .studio-control-heading small{color:#d0ad70!important}
+#section-website-studio .studio-live-dot{color:#9fc49c!important}
+#section-website-studio .studio-help,
+#section-website-studio .studio-security-note{color:#b7b1a6!important}
+#section-website-studio .studio-controls label{color:#d0c8b9!important}
+#section-website-studio .studio-controls input:not([type=checkbox]):not([type=color]):not([type=range]),
+#section-website-studio .studio-controls textarea,
+#section-website-studio .studio-controls select{
+ background:#292a2d!important;border:1px solid #49463f!important;color:#f0ece4!important;
+}
+#section-website-studio .studio-controls input::placeholder,
+#section-website-studio .studio-controls textarea::placeholder{color:#938d82!important}
+#section-website-studio .studio-controls input[type=color]{background:#292a2d!important;border-color:#49463f!important}
+#section-website-studio .studio-controls input[type=range]{accent-color:#c6a166}
+#section-website-studio .studio-controls .studio-shape-toolbox,
+#section-website-studio .studio-controls .studio-decoration-controls,
+#section-website-studio .studio-controls .studio-advanced-fields,
+#section-website-studio .studio-controls .studio-align-tools,
+#section-website-studio .studio-controls .studio-gradient-tools,
+#section-website-studio .studio-controls .studio-background-editor,
+#section-website-studio .studio-controls .studio-layers-panel{
+ background:#252629!important;border-color:#44413a!important;color:#eee8dc!important;
+}
+#section-website-studio .studio-controls .studio-shape-toolbox strong,
+#section-website-studio .studio-controls .studio-decoration-controls>strong,
+#section-website-studio .studio-controls .studio-align-tools>strong,
+#section-website-studio .studio-controls .studio-gradient-tools>strong,
+#section-website-studio .studio-controls .studio-background-editor>strong,
+#section-website-studio .studio-controls .studio-layers-heading strong{color:#eee8dc!important}
+#section-website-studio .studio-controls .studio-shape-toolbox p,
+#section-website-studio .studio-controls .studio-layers-heading p,
+#section-website-studio .studio-controls .studio-layers-hint{color:#aaa397!important}
+#section-website-studio .studio-controls .studio-layer-row{
+ background:#202124!important;border-color:#45423b!important;
+}
+#section-website-studio .studio-controls .studio-layer-select{color:#eee8dc!important}
+#section-website-studio .studio-controls .studio-layer-row.is-active{background:#3a3225!important;border-color:#b99558!important}
+#section-website-studio .studio-controls .studio-mobile-editor{
+ background:#302a20!important;border-color:#80663d!important;
+}
+#section-website-studio .studio-controls .studio-mobile-editor>strong{color:#e8c98e!important}
+#section-website-studio .studio-controls .studio-mobile-editor>p{color:#c8b99d!important}
+#section-website-studio .studio-controls .studio-mobile-editor label{color:#e0d3bd!important}
+#section-website-studio .studio-controls .studio-controls button,
+#section-website-studio .studio-controls button.outline-btn,
+#section-website-studio .studio-controls .studio-shape-buttons button{
+ background:#303033;border-color:#514c42;color:#e8e0d1;
+}
+#section-website-studio .studio-controls button.gold-btn{background:#b99558!important;border-color:#b99558!important;color:#171717!important}
+#section-website-studio .studio-statusbar{background:#17181a;border-color:#3b3832;color:#e8dfce}
+@media(max-width:1250px){
+ #section-website-studio .studio-workbench{
+  grid-template-columns:minmax(0,1fr) minmax(280px,340px)!important;
+  grid-template-areas:"notice notice" "navigation navigation" "canvas properties";
+ }
+ #section-website-studio .studio-quick-nav{
+  grid-column:1/-1;grid-row:2;position:relative!important;top:auto!important;
+  flex-direction:row!important;flex-wrap:wrap!important;overflow-x:auto!important;
+ }
+ #section-website-studio .studio-quick-nav:before{flex:0 0 100%;padding-bottom:4px}
+ #section-website-studio .studio-preview-area{grid-column:1;grid-row:3}
+ #section-website-studio .studio-controls{grid-column:2;grid-row:3;position:relative!important;top:auto!important;max-height:none!important}
+}
+@media(max-width:820px){
+ #section-website-studio .studio-workbench{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"notice" "navigation" "canvas" "properties";
+ }
+ #section-website-studio .studio-quick-nav{grid-column:1;grid-row:2}
+ #section-website-studio .studio-preview-area{grid-column:1;grid-row:3}
+ #section-website-studio .studio-controls{grid-column:1;grid-row:4}
+}
