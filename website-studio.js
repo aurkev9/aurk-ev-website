@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 const $=id=>document.getElementById(id);
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const frame=$("studioPreviewFrame"),status=$("studioStatus");
-let draft={elements:[],sectionOrder:[],decorations:[]},selectedSelector="",selectedVersion=null,versions=[],selectedBaseline={},selectedDecorationId="",selectedDecorationIds=[];
+let draft={elements:[],sectionOrder:[],decorations:[]},selectedSelector="",selectedVersion=null,versions=[],selectedBaseline={},selectedDecorationId="",selectedDecorationIds=[],studioSnapToGrid=false;
 const emptyDraft=()=>({elements:[],sectionOrder:[],decorations:[]});
 let fullPagePreview=false,previewResizeObserver=null;
 function syncFullPagePreview(){
@@ -144,7 +144,7 @@ function renderStudioDecorations(doc){
    }
    event.preventDefault();event.stopPropagation();selectedDecorationId=item.id;
    const startX=event.clientX,startY=event.clientY,group=(selectedDecorationIds.includes(item.id)&&selectedDecorationIds.length>1?selectedDecorationIds:[item.id]).map(id=>draft.decorations.find(x=>x.id===id)).filter(x=>x&&!x.locked).map(x=>({item:x,x:Number(x.x)||0,y:Number(x.y)||0}));
-   const move=e=>{const dx=e.clientX-startX,dy=e.clientY-startY;group.forEach(entry=>{entry.item.x=Math.max(0,Math.round(entry.x+dx));entry.item.y=Math.max(0,Math.round(entry.y+dy));const el=doc.querySelector('[data-studio-decoration-id="'+entry.item.id+'"]');if(el){el.style.left=entry.item.x+"px";el.style.top=entry.item.y+"px";}});$("studioDecorationX").value=item.x;$("studioDecorationY").value=item.y;};
+   const move=e=>{const dx=e.clientX-startX,dy=e.clientY-startY;group.forEach(entry=>{entry.item.x=Math.max(0,snapStudioValue(entry.x+dx));entry.item.y=Math.max(0,snapStudioValue(entry.y+dy));const el=doc.querySelector('[data-studio-decoration-id="'+entry.item.id+'"]');if(el){el.style.left=entry.item.x+"px";el.style.top=entry.item.y+"px";}});$("studioDecorationX").value=item.x;$("studioDecorationY").value=item.y;};
    const up=()=>{doc.defaultView.removeEventListener("pointermove",move);doc.defaultView.removeEventListener("pointerup",up);populateDecorationControls(item);renderStudioLayers();recordStudioHistory();setStatus(group.length>1?"Selected objects moved together. Save draft to keep the change.":"Shape moved. Save draft to keep its new position.");};
    doc.defaultView.addEventListener("pointermove",move);doc.defaultView.addEventListener("pointerup",up,{once:true});
   });
@@ -191,6 +191,38 @@ function renderStudioLayers(){
   root.append(row);
  });
 }
+
+function getStudioSelectedObjects(){
+ const ids=selectedDecorationIds.length?selectedDecorationIds:[selectedDecorationId];
+ return ids.map(id=>draft.decorations.find(item=>item.id===id)).filter(item=>item&&!item.locked&&!item.hidden);
+}
+function snapStudioValue(value){return studioSnapToGrid?Math.round(value/10)*10:Math.round(value);}
+function alignStudioObjects(mode){
+ const items=getStudioSelectedObjects();if(items.length<2){setStatus("Select at least two unlocked, visible layers first.");return;}
+ const left=Math.min(...items.map(x=>Number(x.x)||0)),top=Math.min(...items.map(x=>Number(x.y)||0));
+ const right=Math.max(...items.map(x=>(Number(x.x)||0)+(Number(x.width)||0))),bottom=Math.max(...items.map(x=>(Number(x.y)||0)+(Number(x.height)||0)));
+ const cx=(left+right)/2,cy=(top+bottom)/2;
+ items.forEach(item=>{
+  const w=Number(item.width)||0,hh=Number(item.height)||0;
+  if(mode==="left")item.x=snapStudioValue(left);
+  if(mode==="right")item.x=snapStudioValue(right-w);
+  if(mode==="center-x")item.x=snapStudioValue(cx-w/2);
+  if(mode==="top")item.y=snapStudioValue(top);
+  if(mode==="bottom")item.y=snapStudioValue(bottom-hh);
+  if(mode==="center-y")item.y=snapStudioValue(cy-hh/2);
+ });
+ renderStudioDecorations(frame.contentDocument);renderStudioLayers();recordStudioHistory();setStatus("Objects aligned. Save draft to keep the changes.");
+}
+function distributeStudioObjects(axis){
+ const items=getStudioSelectedObjects();if(items.length<3){setStatus("Select at least three unlocked, visible layers to distribute evenly.");return;}
+ const horizontal=axis==="horizontal",key=horizontal?"x":"y",size=horizontal?"width":"height";
+ const sorted=[...items].sort((a,b)=>(Number(a[key])||0)-(Number(b[key])||0));
+ const first=Number(sorted[0][key])||0,last=(Number(sorted[sorted.length-1][key])||0)+(Number(sorted[sorted.length-1][size])||0);
+ const total=sorted.reduce((sum,item)=>sum+(Number(item[size])||0),0),gap=(last-first-total)/(sorted.length-1);
+ let cursor=first;sorted.forEach(item=>{item[key]=snapStudioValue(cursor);cursor=item[key]+(Number(item[size])||0)+gap;});
+ renderStudioDecorations(frame.contentDocument);renderStudioLayers();recordStudioHistory();setStatus("Objects distributed evenly. Save draft to keep the changes.");
+}
+
 function selectStudioLayer(id){selectedDecorationId=id;if(!selectedDecorationIds.includes(id)||selectedDecorationIds.length<2)selectedDecorationIds=[id];const item=draft.decorations.find(x=>x.id===id);if(!item)return;populateDecorationControls(item);renderStudioDecorations(frame.contentDocument);renderStudioLayers();}
 
 function updateStudioDecoration(){
@@ -596,6 +628,10 @@ document.querySelectorAll("[data-studio-text]").forEach(button=>button.addEventL
 $("studioUpdateDecoration")?.addEventListener("click",async()=>{updateStudioDecoration();await saveDraft(false);});
 $("studioDeleteDecoration")?.addEventListener("click",deleteStudioDecoration);
 $("studioClearMultiSelect")?.addEventListener("click",()=>{selectedDecorationIds=[];renderStudioLayers();});
+document.querySelectorAll("[data-studio-align]").forEach(button=>button.addEventListener("click",()=>alignStudioObjects(button.dataset.studioAlign)));
+$("studioDistributeHorizontal")?.addEventListener("click",()=>distributeStudioObjects("horizontal"));
+$("studioDistributeVertical")?.addEventListener("click",()=>distributeStudioObjects("vertical"));
+$("studioSnapGrid")?.addEventListener("change",event=>{studioSnapToGrid=event.target.checked;setStatus(studioSnapToGrid?"Snap to grid enabled (10px).":"Snap to grid disabled.");});
 $("studioDecorationType")?.addEventListener("change",updateStudioDecoration);
 ["studioDecorationX","studioDecorationY","studioDecorationWidth","studioDecorationHeight","studioDecorationFill","studioDecorationBorder","studioDecorationBorderWidth","studioDecorationRadius","studioDecorationOpacity"].forEach(id=>$(id)?.addEventListener("input",()=>{if(id==="studioDecorationOpacity")$("studioDecorationOpacityValue").textContent=Math.round(Number($(id).value)*100)+"%";updateStudioDecoration();}));
 $("studioApply")?.addEventListener("click",applyCurrent);
