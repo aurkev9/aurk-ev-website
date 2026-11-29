@@ -1743,3 +1743,20 @@ body.admin-body .studio-controls {
 
 /* Website Studio shape library */
 .studio-shape-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:310px;overflow:auto;padding:2px}.studio-shape-buttons button{font-size:10px!important;text-align:left;white-space:normal;min-height:34px}.studio-shape-toolbox>div:first-child p{font-size:10px;line-height:1.5;color:#777}
+
+/* AUR-K Website Studio layers and object manager */
+.studio-layers-panel{display:grid;gap:10px;margin:12px 0 16px;padding:14px;border:1px solid #e6dece;border-radius:12px;background:#fffdf9}
+.studio-layers-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.studio-layers-heading small{display:block;color:#a9823f;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.studio-layers-heading strong{display:block;margin-top:4px;font-size:13px}
+.studio-layers-heading p,.studio-layers-hint,.studio-layers-empty{margin:4px 0 0;color:#81796d;font-size:10px;line-height:1.5}
+.studio-layers-heading .outline-btn{padding:6px 9px;font-size:10px;white-space:nowrap}
+.studio-layers-list{display:grid;gap:5px;max-height:260px;overflow:auto}
+.studio-layer-row{display:flex;align-items:center;gap:4px;min-width:0;padding:5px;border:1px solid #eee8dd;border-radius:8px;background:#fff}
+.studio-layer-row.is-active{border-color:#c9a45c;background:#fbf5e9}
+.studio-layer-row.is-hidden{opacity:.55}
+.studio-layer-multi{width:14px;height:14px;flex:0 0 auto;accent-color:#b18b48}
+.studio-layer-select{flex:1;min-width:0;overflow:hidden;text-align:left;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;padding:7px 5px;color:#29251e;font-size:10px;font-weight:750;cursor:pointer}
+.studio-layer-action{flex:0 0 25px;width:25px;height:27px;border:1px solid #e8e1d5;border-radius:6px;background:#fff;color:#655b4c;font-size:11px;cursor:pointer}
+.studio-layer-action:hover{background:#f3ecdf}
+@media(max-width:700px){.studio-layers-heading{flex-wrap:wrap}.studio-layer-row{gap:2px}.studio-layer-action{flex-basis:23px;width:23px}}
