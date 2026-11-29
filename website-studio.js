@@ -81,8 +81,25 @@ function ensureGoogleFont(doc,family){if(!doc||!family||/^(Arial|Georgia|Verdana
 function ensureCustomFont(doc,family,url){if(!doc||!family||!url)return;const id="studio-font-"+String(family).toLowerCase().replace(/[^a-z0-9]+/g,"-");if(doc.getElementById(id))return;const style=doc.createElement("style");style.id=id;style.textContent='@font-face{font-family:"'+String(family).replace(/["\\]/g,"")+'";src:url("'+String(url).replace(/["\\]/g,"")+'");font-display:swap}';doc.head.append(style);}
 function themePatternImage(theme){const gold=theme.gold||"#c9a45c",strength=Math.max(4,Math.min(32,Number(theme.patternOpacity??14))),soft="color-mix(in srgb, "+gold+" "+strength+"%, transparent)";switch(theme.pattern||"none"){case "dots":return "radial-gradient(circle, "+soft+" 1.25px, transparent 1.6px)";case "grid":return "linear-gradient("+soft+" 1px, transparent 1px),linear-gradient(90deg, "+soft+" 1px, transparent 1px)";case "diagonal":return "repeating-linear-gradient(135deg, transparent 0 17px, "+soft+" 18px 19px, transparent 20px 37px)";case "circles":return "radial-gradient(circle at 12% 18%, "+soft+" 0 75px, transparent 77px),radial-gradient(circle at 88% 72%, "+soft+" 0 105px, transparent 107px)";case "diamonds":return "repeating-linear-gradient(45deg, transparent 0 17px, "+soft+" 18px 19px, transparent 20px 36px),repeating-linear-gradient(-45deg, transparent 0 17px, "+soft+" 18px 19px, transparent 20px 36px)";case "waves":return "radial-gradient(ellipse at 50% 0%, transparent 0 28px, "+soft+" 29px 30px, transparent 31px 48px, "+soft+" 49px 50px, transparent 51px 70px)";default:return "none";}}
 function applyThemeToPreview(){const doc=frame.contentDocument;if(!doc)return;const theme=draft.theme||{};if(theme.gold)doc.documentElement.style.setProperty("--gold",theme.gold);if(theme.paper)doc.documentElement.style.setProperty("--paper",theme.paper);if(theme.ink)doc.documentElement.style.setProperty("--ink",theme.ink);const layers=[];if(theme.gradientEnabled)layers.push(studioGradientCss(theme));const pattern=themePatternImage(theme);if(pattern&&pattern!=="none")layers.push(pattern);doc.body.style.backgroundColor=theme.paper||"#f7f5f0";doc.body.style.backgroundImage=layers.join(", ");doc.body.style.backgroundSize=[...(theme.gradientEnabled?["100% 100%"]:[]),theme.pattern==="dots"?"24px 24px":theme.pattern==="grid"?"36px 36px":theme.pattern==="waves"?"180px 120px":"auto"].join(", ");doc.body.style.backgroundAttachment="fixed";}
+function applyResponsiveOverrides(doc){
+ if(!doc?.body)return;
+ const prior=doc.getElementById("aurk-studio-mobile-overrides");if(prior)prior.remove();
+ const rules=[];
+ draft.elements.forEach((item,index)=>{
+  if(item.mobileFontSize==null&&item.mobilePadding==null&&item.mobileImagePosition==null&&!item.mobileHidden)return;
+  const node=doc.querySelector(item.selector);if(!node)return;
+  const key="m"+index;node.setAttribute("data-aurk-mobile",key);
+  const declarations=[];
+  if(item.mobileFontSize!=null)declarations.push("font-size:"+Number(item.mobileFontSize)+"px!important");
+  if(item.mobilePadding!=null)declarations.push("padding:"+Number(item.mobilePadding)+"px!important");
+  if(item.mobileImagePosition)declarations.push("object-position:"+item.mobileImagePosition+"!important");
+  if(item.mobileHidden)declarations.push("display:none!important");
+  if(declarations.length)rules.push('[data-aurk-mobile="'+key+'"]{'+declarations.join(";")+"}");
+ });
+ if(rules.length){const style=doc.createElement("style");style.id="aurk-studio-mobile-overrides";style.textContent="@media(max-width:700px){"+rules.join("\n")+"}";doc.head.append(style);}
+}
 function applyDraftToPreview(){
- try{const doc=frame.contentDocument;if(!doc?.body)return;draft.elements.forEach(item=>applyItem(doc,item));applyOrder(doc);applyThemeToPreview();renderStudioDecorations(doc);if(selectedSelector)highlightSelected();}catch(e){setStatus("Preview could not be accessed. Refresh and try again.",true);}
+ try{const doc=frame.contentDocument;if(!doc?.body)return;draft.elements.forEach(item=>applyItem(doc,item));applyResponsiveOverrides(doc);applyOrder(doc);applyThemeToPreview();renderStudioDecorations(doc);if(selectedSelector)highlightSelected();}catch(e){setStatus("Preview could not be accessed. Refresh and try again.",true);}
 }
 function applyOrder(doc){
  const main=doc.querySelector("main");if(!main||!draft.sectionOrder.length)return;
@@ -454,6 +471,7 @@ function populateControls(node){
  $("studioBackgroundOverlay").value=Math.round((saved.backgroundOverlay||0)*100);$("studioOverlayValue").textContent=$("studioBackgroundOverlay").value+"%";
  $("studioBackdropBlur").value=saved.backdropBlur??0;$("studioBackdropBlurValue").textContent=$("studioBackdropBlur").value+"px";
  $("studioShadowBlur").value=saved.shadowBlur??0;$("studioShadowColor").value=saved.shadowColor||"#000000";
+ $("studioMobileFontSize").value=saved.mobileFontSize??"";$("studioMobilePadding").value=saved.mobilePadding??"";$("studioMobileImagePosition").value=saved.mobileImagePosition||"";$("studioMobileHidden").checked=!!saved.mobileHidden;
  $("studioHidden").checked=!!saved.hidden||node.hidden;
  $("studioMoveUp").disabled=!node.matches("main > section[id]")||!node.previousElementSibling;
  $("studioMoveDown").disabled=!node.matches("main > section[id]")||!node.nextElementSibling;
@@ -491,6 +509,10 @@ function currentPatch(){
  const bgSize=$("studioBackgroundSize").value;if(bgSize)item.backgroundSize=bgSize;else delete item.backgroundSize;
  const bgPosition=$("studioBackgroundPosition").value;if(bgPosition)item.backgroundPosition=bgPosition;else delete item.backgroundPosition;
  if(studioUploadedFontUrl&&family===studioUploadedFontFamily)item.fontUrl=studioUploadedFontUrl;
+ const mobileSize=$("studioMobileFontSize").value.trim();if(mobileSize&&Number(mobileSize)>=8&&Number(mobileSize)<=200)item.mobileFontSize=Number(mobileSize);else delete item.mobileFontSize;
+ setNumber("studioMobilePadding","mobilePadding",0,200);
+ const mobilePosition=$("studioMobileImagePosition").value;if(mobilePosition)item.mobileImagePosition=mobilePosition;else delete item.mobileImagePosition;
+ item.mobileHidden=$("studioMobileHidden").checked;
  item.hidden=$("studioHidden").checked;return item;
 }
 async function applyCurrent(){
@@ -498,7 +520,7 @@ async function applyCurrent(){
  const item=currentPatch();if(!item){setStatus("Could not apply this change. Select the element again.",true);return;}
  const index=draft.elements.findIndex(x=>x.selector===selectedSelector);
  if(index>=0)draft.elements[index]=item;else draft.elements.push(item);
- applyItem(frame.contentDocument,item);highlightSelected();
+ applyItem(frame.contentDocument,item);applyResponsiveOverrides(frame.contentDocument);highlightSelected();
  await saveDraft(false);
 }
 async function resetCurrent(){
