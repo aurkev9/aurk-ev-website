@@ -1768,3 +1768,25 @@ body.admin-body .studio-controls {
 .studio-align-grid .outline-btn{min-width:0;padding:7px 5px;font-size:9px;white-space:normal}
 .studio-snap-toggle{display:flex;align-items:center;gap:7px;font-size:10px;color:#6e6558;cursor:pointer}
 .studio-snap-toggle input{accent-color:#b18b48}
+
+
+/* Website Studio gradient and reusable brand palette */
+.studio-gradient-tools{display:grid;gap:10px;padding:13px;border:1px solid #e5dccb;border-radius:10px;background:linear-gradient(145deg,#fff,#faf7f0)}
+.studio-gradient-tools>strong{font-size:12px;color:#3d3529}
+.studio-gradient-tools .studio-field-grid{gap:9px}
+.studio-gradient-tools label{display:grid;gap:6px;min-width:0;font-size:10px;font-weight:800;color:#5d5549}
+.studio-gradient-tools input[type=color]{width:100%;height:38px;padding:3px;border:1px solid #ded5c6;border-radius:7px;background:#fff}
+.studio-gradient-tools select{width:100%;height:38px;padding:0 8px;border:1px solid #ded5c6;border-radius:7px;background:#fff;color:#29251f;font:inherit;font-size:11px}
+.studio-gradient-tools input[type=range]{width:100%;accent-color:#b18b48}
+.studio-gradient-toggle{display:flex!important;grid-template-columns:auto 1fr;align-items:center;gap:8px!important;cursor:pointer}
+.studio-gradient-toggle input{accent-color:#b18b48}
+.studio-gradient-preview{display:grid;place-items:center;min-height:90px;border:1px solid #e6dece;border-radius:9px;color:#fff;font-size:17px;font-weight:900;letter-spacing:3px;text-shadow:0 2px 8px #0008;background-size:100% 100%}
+.studio-gradient-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.studio-gradient-actions button{min-height:36px;padding:7px;font-size:10px}
+.studio-saved-palette{display:grid;gap:8px;padding-top:8px;border-top:1px solid #eee7db}
+.studio-saved-palette>small{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#9a7842}
+#studioSavedPaletteItems{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:28px}
+.studio-palette-swatch{width:29px;height:29px;border:2px solid #fff;outline:1px solid #d8cfbf;border-radius:8px;cursor:pointer;box-shadow:0 2px 5px #17171712}
+.studio-palette-swatch:hover{transform:translateY(-2px);outline-color:#a9823f}
+.studio-palette-empty{font-size:10px;color:#898174}
+@media(max-width:760px){.studio-gradient-actions{grid-template-columns:1fr}.studio-gradient-preview{min-height:76px}}
