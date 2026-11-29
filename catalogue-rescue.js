@@ -1,53 +1,16 @@
-/* AUR-K EV standalone catalogue renderer.
-   Deliberately classic JS: this runs even if an optional ES module fails to load. */
+/* AUR-K EV catalogue safety net. Main module owns the interactive catalogue. */
 (function () {
-  var grid = document.getElementById('productGrid');
-  if (!grid) return;
-  var fallback = [
-    {id:'fallback-r99',name:'ROADKING R99 PRO',category:'premium',tag:'FEATURED MODEL',price_text:'Ask for price',description:'A bold electric ride for confident everyday journeys.'},
-    {id:'fallback-raptor',name:'ROADKING RAPTOR',category:'premium',tag:'PERFORMANCE STYLE',price_text:'Ask for price',description:'Stand out with a striking design and electric convenience.'},
-    {id:'fallback-city',name:'AUR-K CITY SERIES',category:'commuter',tag:'CITY COMMUTE',price_text:'Ask for price',description:'A practical choice for your everyday city routine.'}
-  ];
-  function esc(value) {
-    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
-  }
-  var thumbnails = new Set(["ROADKING-PANTHER.webp","ROADKING-BESTIE.webp","ROADKING-CANDY.webp","ROADKING-GEN-BETA.webp","ROADKING-IBRA.webp","ROADKING-K9.webp","ROADKING-K9-PRO.webp","ROADKING-MUSO.webp","ROADKING-R99-PRO.webp","ROADKING-RAPTOR.webp","ROADKING-RK-100E.webp","ROADKING-RK-125E.webp","ROADKING-RK-70E.webp"]);
-  function thumbnailUrl(url) {
-    if (!url) return "";
-    var marker = "/website-images/";
-    var at = url.lastIndexOf(marker);
-    if (at < 0) return url;
-    var base = url.slice(at + marker.length);
-    var candidate = base.replace(/\.(?:png|jpe?g|webp)$/i, ".webp");
-    return thumbnails.has(candidate) ? url.slice(0, at + marker.length) + candidate : url;
-  }
-  function paint(products) {
-    if (!Array.isArray(products) || !products.length) products = fallback;
-    grid.innerHTML = products.map(function (p, index) {
-      var id = esc(p.id);
-      var name = esc(p.name || 'AUR-K EV Scooter');
-      var image = esc(thumbnailUrl(p.image_url || ''));
-      var description = esc(p.description || 'Contact AUR-K EV for details and availability.');
-      var price = esc(p.price_text || 'Ask for price');
-      var tag = esc(p.featured ? 'FEATURED MODEL' : (p.tag || 'AUR-K EV'));
-      return '<article class="product-card product-card-luxury">' +
-        '<div class="product-photo product-photo-luxury">' +
-        (image ? '<img loading="lazy" decoding="async" src="' + image + '" alt="' + name + ' electric scooter">' : '') +
-        '<span class="product-tag">' + tag + '</span><span class="product-photo-mark">AUR-K EV</span></div>' +
-        '<div class="product-info product-info-luxury"><div class="product-kicker"><span>THE AUR-K COLLECTION</span>' +
-        '<span class="product-index">EV / ' + String(index + 1).padStart(2, '0') + '</span></div>' +
-        '<h3>' + name + '</h3><p>' + description + '</p>' +
-        '<div class="product-price-row"><span class="product-price-label">SHOWROOM PRICE</span><strong class="price">' + price + '</strong></div>' +
-        '<div class="product-actions"><a class="product-details-btn" href="?product=' + encodeURIComponent(p.id) + '">View details <span>↗</span></a>' +
-        '<a class="product-order-btn" href="https://wa.me/923239661747?text=' + encodeURIComponent('Assalam-o-Alaikum AUR-K EV, I would like to enquire about ' + (p.name || 'this scooter') + '.') + '">Enquire <span>↗</span></a></div></div></article>';
-    }).join('');
-    grid.setAttribute('data-catalogue-rendered', String(products.length));
-  }
-  paint(fallback);
-  fetch('/api/catalogue', {headers:{'Accept':'application/json'}})
-    .then(function (response) { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
-    .then(function (products) { if (Array.isArray(products) && products.length) paint(products); })
-    .catch(function (error) { console.error('AUR-K EV standalone catalogue:', error); });
+ var grid=document.getElementById('productGrid'); if(!grid)return;
+ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ var thumbs=new Set(["ROADKING-PANTHER.webp","ROADKING-BESTIE.webp","ROADKING-CANDY.webp","ROADKING-GEN-BETA.webp","ROADKING-IBRA.webp","ROADKING-K9.webp","ROADKING-K9-PRO.webp","ROADKING-MUSO.webp","ROADKING-R99-PRO.webp","ROADKING-RAPTOR.webp","ROADKING-RK-100E.webp","ROADKING-RK-125E.webp","ROADKING-RK-70E.webp"]);
+ function thumb(url){if(!url)return "";var m="/website-images/",i=url.lastIndexOf(m);if(i<0)return url;var f=url.slice(i+m.length),candidate=f.replace(/\.(?:png|jpe?g|webp)$/i,".webp");return thumbs.has(candidate)?url.slice(0,i+m.length)+candidate:url;}
+ function paint(products){
+  if(grid.dataset.aurkModuleReady==='true'||!Array.isArray(products)||!products.length)return;
+  grid.innerHTML=products.map(function(p,n){
+   var id=String(p.id||''),name=esc(p.name||'AUR-K EV Scooter'),msg=encodeURIComponent('Assalam-o-Alaikum AUR-K EV, I would like to enquire about '+(p.name||'this scooter')+'.');
+   return '<article class="product-card product-card-luxury"><div class="product-photo product-photo-luxury">'+(p.image_url?'<img loading="lazy" decoding="async" src="'+esc(thumb(p.image_url))+'" alt="'+name+' electric scooter">':'')+'<span class="product-tag">'+esc(p.featured?'FEATURED MODEL':(p.tag||'AUR-K EV'))+'</span><span class="product-photo-mark">AUR-K EV</span></div><div class="product-info product-info-luxury"><div class="product-kicker"><span>THE AUR-K COLLECTION</span><span class="product-index">EV / '+String(n+1).padStart(2,'0')+'</span></div><h3>'+name+'</h3><p>'+esc(p.description||'Contact AUR-K EV for details and availability.')+'</p><div class="product-price-row"><span class="product-price-label">SHOWROOM PRICE</span><strong class="price">'+esc(p.price_text||'Ask for price')+'</strong></div><div class="product-actions"><a class="product-details-btn" href="/?product='+encodeURIComponent(id)+'">View details <span>↗</span></a><button class="product-order-btn" type="button" onclick="if(window.addToCart){window.addToCart('+JSON.stringify(id)+')}else{window.open(\'https://wa.me/923239661747?text='+msg+'\',\'_blank\')}">Add to Cart <span>＋</span></button></div></div></article>';
+  }).join('');
+  grid.setAttribute('data-catalogue-rendered',String(products.length));
+ }
+ fetch('/api/catalogue',{headers:{'Accept':'application/json'}}).then(function(x){if(!x.ok)throw new Error('HTTP '+x.status);return x.json();}).then(paint).catch(function(e){console.error('AUR-K EV catalogue safety net:',e);});
 })();
