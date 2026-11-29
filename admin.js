@@ -109,7 +109,7 @@ function paymentBreakdownMarkup(order,totals=orderTotals(order)){
  const rows=[
   ['Payment method',method],
   ['Selected credit duration',order.credit_duration_months?order.credit_duration_months+' months':'—'],
-  ['Cash down payment',method==='Both'?value(order.cash_down_payment_amount):'—'],
+  [method==='Credit'?'Initial deposit':'Cash payment',method==='Both'||method==='Credit'?value(order.cash_down_payment_amount):'—'],
   ['Remaining credit balance',method==='Credit'||method==='Both'?value(order.credit_balance_amount):'—'],
   ['Monthly installment',method==='Credit'||method==='Both'?(order.monthly_installment_amount===null||order.monthly_installment_amount===undefined?'To be confirmed':money(order.monthly_installment_amount)+' / month'):'—'],
   ['Order total',value(total)]
