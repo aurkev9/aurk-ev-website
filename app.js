@@ -77,6 +77,7 @@ renderProducts();
   if(Array.isArray(catalogue)&&catalogue.length){
    PRODUCTS=catalogue;
    renderProducts();
+   openRequestedProduct();
    window.dispatchEvent(new CustomEvent('aurk:catalogue-loaded',{detail:{count:catalogue.length}}));
   }else{console.warn('Catalogue API returned no products.');}
  }catch(error){console.error('AUR-K EV catalogue could not be loaded from the server.',error);}
@@ -203,7 +204,7 @@ function renderProductDetail(product){
     <div class="detail-price"><small>SHOWROOM PRICE</small><strong>${esc(detailPrice(product.price_text))}</strong><span>Final price and availability are confirmed by our showroom team.</span></div>
     ${specs.length?`<div class="detail-specifications"><h2>Specifications & highlights</h2><ul>${specs.map((s,i)=>detailSpecMarkup(s,i)).join('')}</ul></div>`:'<div class="detail-specifications"><h2>Need specifications?</h2><p>Message our team and we will share the latest details for this model.</p></div>'}
     <div class="detail-assurance"><span>✓ Cash on Delivery</span><span>✓ Showroom assistance</span><span>✓ Faisalabad, Pakistan</span></div>
-    <div class="detail-actions"><button type="button" class="detail-primary-btn" id="detailOrderNow">Order Now — COD</button><a class="detail-secondary-btn" id="detailWhatsApp" target="_blank" rel="noopener" href="${esc(productEnquiry(product))}">Ask on WhatsApp ↗</a></div>
+    <div class="detail-actions"><button type="button" class="detail-primary-btn" id="detailOrderNow">Order Now — COD</button><button type="button" class="detail-secondary-btn" id="detailAddToBag">Add to Bag ＋</button><a class="detail-secondary-btn" id="detailWhatsApp" target="_blank" rel="noopener" href="${esc(productEnquiry(product))}">Ask on WhatsApp ↗</a></div>
     <button type="button" class="detail-share-btn" id="detailShare">Share this scooter ↗</button>
    </div>
   </div>
@@ -242,6 +243,7 @@ function renderProductDetail(product){
   orderModal.setAttribute('aria-hidden','false');
  };
  content.querySelector('#detailOrderNow')?.addEventListener('click',openProductOrder);
+ content.querySelector('#detailAddToBag')?.addEventListener('click',()=>{window.addToCart(product.id);});
  content.querySelector('#detailMobileOrder')?.addEventListener('click',openProductOrder);
  content.querySelector('#detailShare')?.addEventListener('click',async()=>{
   const shareData={title:product.name+' | AUR-K EV',text:'Explore '+product.name+' at AUR-K EV.',url:shareUrl};
@@ -255,7 +257,11 @@ function renderProductDetail(product){
 }
 function openRequestedProduct(){
  const productId=new URLSearchParams(window.location.search).get('product');
- if(productId!==null)renderProductDetail(PRODUCTS.find(p=>String(p.id)===productId));
+ if(productId===null)return;
+ const product=PRODUCTS.find(p=>String(p.id)===productId);
+ // Wait for the authoritative catalogue before showing a false not-found state.
+ if(!product&&PRODUCTS.length<=3)return;
+ renderProductDetail(product);
 }
 
 window.addToCart=id=>{const p=PRODUCTS.find(x=>String(x.id)===String(id));if(!p)return;const item=cart.find(x=>String(x.id)===String(id));if(item)item.qty++;else cart.push({...p,qty:1,selectedVariant:null});renderCart();document.getElementById('cartOverlay').classList.add('open');};
@@ -389,7 +395,7 @@ document.getElementById('customerOrderForm').addEventListener('submit',async e=>
 });
 document.getElementById('contactWhatsApp').onclick=e=>{e.preventDefault();whatsapp('Hello AUR-K EV, I would like to know more about your electric scooters.');};document.getElementById('menuToggle').onclick=()=>document.getElementById('nav').classList.toggle('show');document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('show')));document.getElementById('year').textContent=new Date().getFullYear();
 renderProducts();renderCart();
-if(!SUPABASE_URL.startsWith('PASTE_')&&!SUPABASE_ANON_KEY.startsWith('PASTE_')){try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const [{data:products,error:productError},{data:images},{data:modelMedia}]=await Promise.all([supabase.from('site_products').select('id,name,category,tag,price_text,description,image_url,specifications,featured,created_at').order('created_at',{ascending:false}),supabase.from('site_images').select('*').order('created_at',{ascending:false}),supabase.from('site_model_media').select('id,model_type,model_id,model_label,title,media_type,public_url,sort_order').eq('is_active',true).order('sort_order').order('created_at',{ascending:false})]);PRODUCT_IMAGES=images||[];MODEL_MEDIA=modelMedia||[];const activeHero=PRODUCT_IMAGES.find(x=>x.slot==="hero"&&x.public_url);const heroElement=document.getElementById("heroImage");if(activeHero&&heroElement)heroElement.src=activeHero.public_url;if(!productError&&products?.length){PRODUCTS=products;renderProducts();}else if(!productError&&(!products||!products.length)&&images?.length){const imageProducts=images.filter(x=>x.slot==='product').map((x,i)=>({id:x.id||('image-'+i),name:x.product_name||x.title||'AUR-K EV Scooter',category:'premium',tag:'AUR-K EV',price_text:'Ask for price',description:'Contact us for details and availability.',image_url:x.public_url}));if(imageProducts.length){PRODUCTS=imageProducts;renderProducts();}}}catch(e){console.warn('Could not load live AUR-K EV content.',e);}
+if(!SUPABASE_URL.startsWith('PASTE_')&&!SUPABASE_ANON_KEY.startsWith('PASTE_')){try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const [{data:products,error:productError},{data:images},{data:modelMedia}]=await Promise.all([supabase.from('site_products').select('id,name,category,tag,price_text,description,image_url,specifications,featured,created_at').order('created_at',{ascending:false}),supabase.from('site_images').select('*').order('created_at',{ascending:false}),supabase.from('site_model_media').select('id,model_type,model_id,model_label,title,media_type,public_url,sort_order').eq('is_active',true).order('sort_order').order('created_at',{ascending:false})]);PRODUCT_IMAGES=images||[];MODEL_MEDIA=modelMedia||[];const activeHero=PRODUCT_IMAGES.find(x=>x.slot==="hero"&&x.public_url);const heroElement=document.getElementById("heroImage");if(activeHero&&heroElement)heroElement.src=activeHero.public_url;if(!productError&&products?.length){PRODUCTS=products;renderProducts();openRequestedProduct();}else if(!productError&&(!products||!products.length)&&images?.length){const imageProducts=images.filter(x=>x.slot==='product').map((x,i)=>({id:x.id||('image-'+i),name:x.product_name||x.title||'AUR-K EV Scooter',category:'premium',tag:'AUR-K EV',price_text:'Ask for price',description:'Contact us for details and availability.',image_url:x.public_url}));if(imageProducts.length){PRODUCTS=imageProducts;renderProducts();}}}catch(e){console.warn('Could not load live AUR-K EV content.',e);}
 }
 // Independent server-side recovery: keep the catalogue populated if the browser Supabase request fails.
 if(PRODUCTS.length<=3){
