@@ -36,7 +36,7 @@ function renderProducts(filter=activeProductFilter,query=activeProductQuery,sort
   const featured=p.featured===true||p.featured==='true';
   return `<article class="product-card product-card-luxury">
    <div class="product-photo product-photo-luxury">
-    <img loading="lazy" src="${esc(p.image_url||'')}" alt="${esc(p.name)} electric scooter">
+    <img loading="lazy" decoding="async" fetchpriority="low" src="${esc(p.image_url||'')}" alt="${esc(p.name)} electric scooter">
     <span class="product-tag">${esc(featured?'FEATURED MODEL':(p.tag||'AUR-K EV'))}</span>
     <span class="product-photo-mark">AUR-K EV</span>
    </div>
@@ -64,7 +64,7 @@ renderProducts();
 // Load the authoritative catalogue independently; do not wait for optional media/reviews queries.
 (async()=>{
  try{
-  const response=await fetch('/api/catalogue?refresh=1',{cache:'no-store',headers:{'Accept':'application/json'}});
+  const response=await fetch('/api/catalogue',{headers:{'Accept':'application/json'}});
   if(!response.ok)throw new Error('Catalogue API returned '+response.status);
   const catalogue=await response.json();
   if(Array.isArray(catalogue)&&catalogue.length){
@@ -109,7 +109,7 @@ function recommendedProducts(product){
 function recommendedProductsMarkup(product){
  const items=recommendedProducts(product);
  if(!items.length)return '';
- return '<section class="detail-recommendations"><div class="detail-recommendations-heading"><div><p class="eyebrow">KEEP EXPLORING</p><h2>You may also like</h2></div><a href="/#collection">View all scooters ↗</a></div><div class="detail-recommendation-grid">'+items.map(p=>'<article class="detail-recommendation-card"><a href="?product='+encodeURIComponent(p.id)+'"><div class="detail-recommendation-photo">'+(p.image_url?'<img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+' electric scooter">':'')+'</div><div class="detail-recommendation-copy"><b>'+esc(p.name)+'</b><span>'+esc(p.price_text||'Ask for price')+'</span><em>Explore model ↗</em></div></a></article>').join('')+'</div></section>';
+ return '<section class="detail-recommendations"><div class="detail-recommendations-heading"><div><p class="eyebrow">KEEP EXPLORING</p><h2>You may also like</h2></div><a href="/#collection">View all scooters ↗</a></div><div class="detail-recommendation-grid">'+items.map(p=>'<article class="detail-recommendation-card"><a href="?product='+encodeURIComponent(p.id)+'"><div class="detail-recommendation-photo">'+(p.image_url?'<img loading="lazy" decoding="async" fetchpriority="low" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+' electric scooter">':'')+'</div><div class="detail-recommendation-copy"><b>'+esc(p.name)+'</b><span>'+esc(p.price_text||'Ask for price')+'</span><em>Explore model ↗</em></div></a></article>').join('')+'</div></section>';
 }
 function renderProductDetail(product){
  const page=document.getElementById('productDetailPage');
@@ -186,8 +186,8 @@ function renderProductDetail(product){
   <a class="detail-back-link" href="/">← Back to all scooters</a>
   <div class="product-detail-grid">
    <div class="detail-gallery">
-    <button type="button" class="detail-main-image detail-image-zoom" id="detailImageZoom" aria-label="Open larger product image"><img id="detailMainImage" src="${esc(image)}" alt="${esc(product.name)} electric scooter"><span class="detail-zoom-hint">＋ VIEW FULL IMAGE</span></button>
-    ${gallery.length>1?`<div class="detail-thumbnails">${gallery.map((src,i)=>`<button type="button" class="detail-thumb ${i===0?'active':''}" data-image-src="${esc(src)}" aria-label="View product image ${i+1}"><img src="${esc(src)}" alt=""></button>`).join('')}</div>`:''}
+    <button type="button" class="detail-main-image detail-image-zoom" id="detailImageZoom" aria-label="Open larger product image"><img id="detailMainImage" loading="eager" decoding="async" fetchpriority="high" src="${esc(image)}" alt="${esc(product.name)} electric scooter"><span class="detail-zoom-hint">＋ VIEW FULL IMAGE</span></button>
+    ${gallery.length>1?`<div class="detail-thumbnails">${gallery.map((src,i)=>`<button type="button" class="detail-thumb ${i===0?'active':''}" data-image-src="${esc(src)}" aria-label="View product image ${i+1}"><img loading="lazy" decoding="async" src="${esc(src)}" alt=""></button>`).join('')}</div>`:''}
    </div>
    <div class="detail-information">
     <p class="eyebrow">AUR-K EV • ${esc(product.tag||'ELECTRIC SCOOTER')}</p>
@@ -458,8 +458,8 @@ async function openModelMediaGallery(model){
  if(!viewer){viewer=document.createElement('div');viewer.id='modelMediaViewer';viewer.className='model-media-viewer';viewer.innerHTML='<div class="model-media-panel"><button type="button" class="model-media-close" aria-label="Close gallery">✕</button><h2 class="model-media-heading"></h2><div class="model-media-content"></div></div>';document.body.append(viewer);viewer.addEventListener('click',e=>{if(e.target===viewer||e.target.closest('.model-media-close'))viewer.classList.remove('open');});document.addEventListener('keydown',e=>{if(e.key==='Escape')viewer.classList.remove('open');});}
  viewer.querySelector('.model-media-heading').textContent=model.brand+' — '+model.name;
  const host=viewer.querySelector('.model-media-content');
- host.innerHTML=items.length?items.map(m=>m.media_type==='video'?'<article>'+modelVideoMarkup(m.public_url,m.title)+'<b>'+esc(m.title)+'</b></article>':'<article><img loading="lazy" src="'+esc(m.public_url)+'" alt="'+esc(m.title)+'"><b>'+esc(m.title)+'</b></article>').join(''):'<p>No extra photos or videos have been added for this model yet.</p>';
- if(model.image_url&&!items.some(m=>m.media_type==='image'&&m.public_url===model.image_url))host.insertAdjacentHTML('afterbegin','<article><img src="'+esc(model.image_url)+'" alt="'+esc(model.brand+' '+model.name)+'"><b>Main model photo</b></article>');
+ host.innerHTML=items.length?items.map(m=>m.media_type==='video'?'<article>'+modelVideoMarkup(m.public_url,m.title)+'<b>'+esc(m.title)+'</b></article>':'<article><img loading="lazy" decoding="async" fetchpriority="low" src="'+esc(m.public_url)+'" alt="'+esc(m.title)+'"><b>'+esc(m.title)+'</b></article>').join(''):'<p>No extra photos or videos have been added for this model yet.</p>';
+ if(model.image_url&&!items.some(m=>m.media_type==='image'&&m.public_url===model.image_url))host.insertAdjacentHTML('afterbegin','<article><img loading="lazy" decoding="async" fetchpriority="low" src="'+esc(model.image_url)+'" alt="'+esc(model.brand+' '+model.name)+'"><b>Main model photo</b></article>');
  viewer.classList.add('open');
 }
 compareResult?.addEventListener('click',e=>{const b=e.target.closest('.model-gallery-open');if(!b)return;const model=allCompareScooters().find(p=>p.kind===b.dataset.galleryKind&&String(p.id)===String(b.dataset.galleryId));if(model)openModelMediaGallery(model);});
@@ -490,7 +490,7 @@ const aurkCompareSelection=new Set();
   const selected=PRODUCTS.filter(p=>aurkCompareSelection.has(String(p.id)));if(selected.length<2)return;
   const parsed=selected.map(p=>{const m={};productSpecs(p.specifications).forEach(line=>{const n=line.indexOf(':');if(n>0)m[line.slice(0,n).trim()]=line.slice(n+1).trim();});return m;});
   const keys=[...new Set(['Price',...parsed.flatMap(Object.keys)])];
-  const head='<thead><tr><th>Specification</th>'+selected.map(p=>'<th><div class="compare-product-head">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'')+'<b>'+esc(p.name)+'</b><a href="?product='+encodeURIComponent(p.id)+'">View details ↗</a></div></th>').join('')+'</tr></thead>';
+  const head='<thead><tr><th>Specification</th>'+selected.map(p=>'<th><div class="compare-product-head">'+(p.image_url?'<img loading="lazy" decoding="async" fetchpriority="low" src="'+esc(p.image_url)+'" alt="">':'')+'<b>'+esc(p.name)+'</b><a href="?product='+encodeURIComponent(p.id)+'">View details ↗</a></div></th>').join('')+'</tr></thead>';
   const body='<tbody>'+keys.map(k=>'<tr><th>'+esc(k)+'</th>'+selected.map((p,i)=>'<td>'+esc(k==='Price'?(p.price_text||'Ask for price'):(parsed[i][k]||'Not listed'))+'</td>').join('')+'</tr>').join('')+'</tbody>';
   document.getElementById('aurkCompareTable').innerHTML='<table class="compare-table">'+head+body+'</table>';
   document.getElementById('aurkCompareModal').hidden=false;
