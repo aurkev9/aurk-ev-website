@@ -55,7 +55,7 @@ function renderProducts(filter=activeProductFilter,query=activeProductQuery,sort
     <div class="product-price-row"><span class="product-price-label">SHOWROOM PRICE</span><strong class="price">${esc(p.price_text||'Ask for price')}</strong></div>
     <div class="product-actions">
      <a class="product-details-btn" href="?product=${encodeURIComponent(p.id)}">View details <span>↗</span></a>
-     <button class="add-btn product-order-btn" type="button" onclick="addToCart('${String(p.id).replace(/'/g,'')}')">Add to bag <span>＋</span></button>
+     <button class="add-btn product-order-btn" type="button" onclick="addToCart('${String(p.id).replace(/'/g,'')}')">Add to Cart <span>＋</span></button>
     </div>
     <button type="button" class="compare-toggle" data-compare-id="${esc(p.id)}">＋ Compare</button>
    </div>
@@ -204,7 +204,7 @@ function renderProductDetail(product){
     <div class="detail-price"><small>SHOWROOM PRICE</small><strong>${esc(detailPrice(product.price_text))}</strong><span>Final price and availability are confirmed by our showroom team.</span></div>
     ${specs.length?`<div class="detail-specifications"><h2>Specifications & highlights</h2><ul>${specs.map((s,i)=>detailSpecMarkup(s,i)).join('')}</ul></div>`:'<div class="detail-specifications"><h2>Need specifications?</h2><p>Message our team and we will share the latest details for this model.</p></div>'}
     <div class="detail-assurance"><span>✓ Cash on Delivery</span><span>✓ Showroom assistance</span><span>✓ Faisalabad, Pakistan</span></div>
-    <div class="detail-actions"><button type="button" class="detail-primary-btn" id="detailOrderNow">Order Now — COD</button><button type="button" class="detail-secondary-btn" id="detailAddToBag">Add to Bag ＋</button><a class="detail-secondary-btn" id="detailWhatsApp" target="_blank" rel="noopener" href="${esc(productEnquiry(product))}">Ask on WhatsApp ↗</a></div>
+    <div class="detail-actions"><button type="button" class="detail-primary-btn" id="detailOrderNow">Order Now — COD</button><button type="button" class="detail-secondary-btn" id="detailAddToBag">Add to Cart ＋</button><a class="detail-secondary-btn" id="detailWhatsApp" target="_blank" rel="noopener" href="${esc(productEnquiry(product))}">Ask on WhatsApp ↗</a></div>
     <button type="button" class="detail-share-btn" id="detailShare">Share this scooter ↗</button>
    </div>
   </div>
