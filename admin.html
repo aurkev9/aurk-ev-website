@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AUR-K EV | Admin Dashboard</title><link href="styles.css?v=studio-dashboard-1" rel="stylesheet"/><link href="design-studio.css?v=5" rel="stylesheet"/><style id="aurk-studio-pages-style">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AUR-K EV | Admin Dashboard</title><link href="styles.css?v=publishing-centre-1" rel="stylesheet"/><link href="design-studio.css?v=5" rel="stylesheet"/><style id="aurk-studio-pages-style">
 #section-website-studio.studio-page-mode>*:not(.studio-quick-nav):not(.studio-page-header):not([data-studio-active="true"]){display:none!important}
 #section-website-studio:not(.studio-page-mode)>.studio-page-header{display:none!important}
 #section-website-studio.studio-page-mode>.studio-page-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:18px 20px;background:linear-gradient(135deg,#171717,#29251d);border:1px solid rgba(201,164,92,.35);border-radius:14px;color:#fff}
@@ -175,6 +175,20 @@
    <button type="button" data-studio-dashboard-target="studioVersionHistory" class="studio-dashboard-card"><span class="studio-dashboard-card-icon">↶</span><span><strong>Recent Changes</strong><small>Review and restore saved website versions.</small></span><b>Open ↗</b></button>
    <button type="button" data-studio-dashboard-target="aurkDesignStudio" class="studio-dashboard-card"><span class="studio-dashboard-card-icon">✧</span><span><strong>Canvas Studio</strong><small>Design posters, promotions and social graphics.</small></span><b>Open ↗</b></button>
   </div>
+  <section class="studio-publishing-centre" aria-label="Publishing Centre">
+   <div class="studio-publishing-head"><div><small>PUBLISHING CONTROL</small><h3>Professional Publishing Centre</h3><p>Review your changes, check the website and publish with confidence.</p></div><span class="studio-publishing-state" id="studioPublishState">Checking status…</span></div>
+   <div class="studio-publishing-actions">
+    <button type="button" data-publish-action="live"><span>↗</span><strong>Live website preview</strong><small>Open the current public website</small></button>
+    <button type="button" data-publish-action="draft"><span>✎</span><strong>Review draft</strong><small>Compare your work in the visual editor</small></button>
+    <button type="button" data-publish-action="check"><span>✓</span><strong>Run publish checklist</strong><small>Check images, links and layout</small></button>
+    <button type="button" data-publish-action="devices"><span>▣</span><strong>Device preview</strong><small>Test desktop, tablet and mobile sizes</small></button>
+   </div>
+   <div class="studio-publishing-bottom">
+    <div class="studio-publish-checklist"><div class="studio-dashboard-section-head"><div><small>PRE-PUBLISH CHECKLIST</small><h3>Website quality checks</h3></div><span id="studioCheckSummary">Not checked yet</span></div><div id="studioPublishChecks"><p>Run the checklist after opening your draft to check the preview.</p></div></div>
+    <div class="studio-publish-activity"><small>PUBLISHING ACTIVITY</small><h3>Latest website status</h3><p id="studioPublishActivity">Loading the latest publishing information…</p><button type="button" data-publish-action="history">View version history ↗</button></div>
+   </div>
+   <div class="studio-publish-footer"><span>Ready after review?</span><button type="button" data-publish-action="publish">Publish approved changes ↗</button></div>
+  </section>
   <div class="studio-dashboard-bottom">
    <div class="studio-dashboard-recent"><div class="studio-dashboard-section-head"><div><small>CONTENT OVERVIEW</small><h3>Website pages</h3></div><button type="button" data-studio-dashboard-target="studioPagesPanel">Manage pages ↗</button></div><div id="studioDashRecentPages" class="studio-dashboard-page-list"><span>Loading your pages…</span></div></div>
    <div class="studio-dashboard-publish"><span class="studio-dashboard-card-icon">↗</span><h3>Ready to go live?</h3><p>Preview your changes, save a draft and publish when everything looks right.</p><button type="button" data-studio-dashboard-target="studioVisualEditor">Preview website ↗</button></div>
