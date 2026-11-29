@@ -13,17 +13,6 @@
   ],
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "product",
-          "value": "(?<product>[^&]+)"
-        }
-      ],
-      "destination": "/index.html?product=$product"
-    },
-    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     }
