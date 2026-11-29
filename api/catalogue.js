@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
     if (!response.ok) throw new Error("Catalogue source unavailable");
     const products = await response.json();
     res.setHeader("Content-Type", "application/json; charset=utf-8");
-    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+    res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.status(200).json(Array.isArray(products) ? products : []);
   } catch (error) {
