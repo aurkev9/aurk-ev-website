@@ -23,6 +23,9 @@
   var id=t.getAttribute('data-aurk-add')||t.getAttribute('data-aurk-enquire')||t.getAttribute('data-aurk-order')||t.getAttribute('data-aurk-remove')||t.closest('[data-aurk-add]')?.getAttribute('data-aurk-add');
   if(t.id==='cartOpen'){e.preventDefault();e.stopImmediatePropagation();openBag();return;}
   if(t.id==='cartClose'){e.preventDefault();e.stopImmediatePropagation();document.getElementById('cartOverlay')?.classList.remove('open');return;}
+  // Let the original checkout flow open the full Cash / Credit / Both order form.
+  // Keep the emergency WhatsApp path only if the main storefront module did not initialize.
+  if(t.id==='checkout' && typeof window.addToCart==='function') return;
   if(t.id==='checkout'){e.preventDefault();e.stopImmediatePropagation();if(!bag.length){alert('Your enquiry bag is empty. Add a scooter first.');return;}wa('Assalam-o-Alaikum AUR-K EV, I would like to enquire about these scooters:\n'+bag.map(function(p){return p.name+' — Quantity: '+p.qty+' — '+(p.price_text||'Price on enquiry');}).join('\n')+'\nPlease confirm availability, final price and delivery.');return;}
   if(t.hasAttribute('data-aurk-remove')){e.preventDefault();e.stopImmediatePropagation();bag=bag.filter(function(p){return String(p.id)!==String(id);});renderBag();return;}
   if(t.classList.contains('product-order-btn')&&!id){var card=t.closest('.product-card');var title=card?.querySelector('h3')?.textContent;var p=products.find(function(x){return x.name===title;});id=p&&p.id;}
@@ -31,6 +34,8 @@
   if(!p)return;
   e.preventDefault();e.stopImmediatePropagation();
   if(t.hasAttribute('data-aurk-enquire')||t.hasAttribute('data-aurk-order')||t.id==='detailOrderNow'||t.id==='detailMobileOrder'){wa(productMessage(p));return;}
+  // Connect recovery-rendered product cards to the original cart and full order flow.
+  if(typeof window.addToCart==='function'){window.addToCart(p.id);return;}
   add(p);
  }
  document.addEventListener('click',fallbackClick,true);
