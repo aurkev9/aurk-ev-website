@@ -194,6 +194,7 @@
  document.getElementById("studioPageSelect")?.addEventListener("change",refreshDashboard);
  refreshDashboard();
 
+ const pageSelect=document.getElementById("studioPageSelect");if(pageSelect&&window.MutationObserver){new MutationObserver(refreshDashboard).observe(pageSelect,{childList:true,subtree:true});}
  const links=[...nav.querySelectorAll("a")];
  links.forEach(a=>{const target=a.dataset.studioCanvasOpen!==undefined?"aurkDesignStudio":(a.getAttribute("href")||"").replace("#","");a.dataset.studioPage=target;a.removeAttribute("data-studio-canvas-open");});
  function showHome(){
