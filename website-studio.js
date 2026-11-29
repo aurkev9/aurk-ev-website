@@ -783,6 +783,7 @@ frame.addEventListener("error",()=>setStatus("Live preview could not load. Check
 document.addEventListener("aurk:studio-workspace-open",event=>{if(!["studioPagesPanel","studioVisualEditor"].includes(event.detail?.id))return;const host=$("studioBlockList");if(!pageBuilderInitialized){if(host)host.textContent="Loading page sections…";pageMessage("Loading pages for the visual editor…");initPageBuilder().catch(error=>{pageBuilderInitialized=false;const message="Page list could not load: "+(error?.message||"Please retry.");pageMessage(message,true);if(host)host.textContent=message;setStatus(message,true);});}});
 $("studioUndo")?.addEventListener("click",undoStudio);
 $("studioRedo")?.addEventListener("click",redoStudio);
+document.addEventListener("keydown",event=>{if(!(event.ctrlKey||event.metaKey)||event.altKey)return;const key=event.key.toLowerCase();if(key==="z"){event.preventDefault();event.shiftKey?redoStudio():undoStudio();}else if(key==="y"){event.preventDefault();redoStudio();}});
 document.addEventListener("input",event=>{if(event.target.closest?.("#studioVisualEditor,#studioThemePanel"))recordStudioHistory();});
 document.addEventListener("change",event=>{if(event.target.closest?.("#studioVisualEditor,#studioThemePanel"))recordStudioHistory();});
 document.addEventListener("click",event=>{if(event.target.closest?.("#studioUndo,#studioRedo"))return;if(event.target.closest?.("#studioVisualEditor,[data-studio-shape],#studioApplyTheme,#studioApply,#studioResetElement,#studioDeleteDecoration"))recordStudioHistory();});
