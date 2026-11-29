@@ -10,13 +10,13 @@ function syncFullPagePreview(){
  if(!fullPagePreview||!frame?.contentDocument)return;
  const doc=frame.contentDocument,body=doc.body,root=doc.documentElement;
  const height=Math.max(body?.scrollHeight||0,root?.scrollHeight||0,body?.offsetHeight||0,root?.offsetHeight||0,620);
- frame.style.height=height+"px";
- const wrap=$("studioFrameWrap");if(wrap){wrap.style.height="auto";wrap.style.minHeight="620px";wrap.style.alignItems="flex-start";}
+ frame.style.height=height+"px";frame.style.flex="0 0 auto";
+ const wrap=$("studioFrameWrap");if(wrap){wrap.style.height="calc(100vh - 235px)";wrap.style.minHeight="620px";wrap.style.maxHeight="calc(100vh - 120px)";wrap.style.overflowY="auto";wrap.style.overflowX="auto";wrap.style.alignItems="flex-start";}
 }
 function setFullPagePreview(enabled){
  fullPagePreview=!!enabled;const button=$("studioFullPageToggle"),wrap=$("studioFrameWrap");
  if(button){button.textContent=fullPagePreview?"Fit preview to screen":"Show complete page";button.setAttribute("aria-pressed",String(fullPagePreview));}
- if(wrap){wrap.classList.toggle("studio-full-page",fullPagePreview);if(!fullPagePreview){wrap.style.height="";wrap.style.minHeight="";wrap.style.alignItems="";frame.style.height="";}}
+ if(wrap){wrap.classList.toggle("studio-full-page",fullPagePreview);if(!fullPagePreview){wrap.style.height="";wrap.style.minHeight="";wrap.style.maxHeight="";wrap.style.overflowY="";wrap.style.overflowX="";wrap.style.alignItems="";frame.style.height="";frame.style.flex="";}}
  if(fullPagePreview){syncFullPagePreview();setTimeout(syncFullPagePreview,350);setTimeout(syncFullPagePreview,1200);}
 }
 function setStatus(message,error=false){if(status){status.textContent=message;status.classList.toggle("is-error",error);}}
