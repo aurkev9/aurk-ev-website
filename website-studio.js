@@ -20,6 +20,14 @@ function setFullPagePreview(enabled){
  if(fullPagePreview){syncFullPagePreview();setTimeout(syncFullPagePreview,350);setTimeout(syncFullPagePreview,1200);}
 }
 function setStatus(message,error=false){if(status){status.textContent=message;status.classList.toggle("is-error",error);}}
+const studioHistory={items:[],index:-1,limit:100,restoring:false};
+function historySnapshot(){return JSON.stringify({draft:draft,pageDraft:typeof pageDraft!=="undefined"?pageDraft:null});}
+function updateHistoryButtons(){const undo=$("studioUndo"),redo=$("studioRedo");if(undo)undo.disabled=studioHistory.index<=0;if(redo)redo.disabled=studioHistory.index<0||studioHistory.index>=studioHistory.items.length-1;}
+function recordStudioHistory(){if(studioHistory.restoring)return;const snapshot=historySnapshot();if(studioHistory.index>=0&&studioHistory.items[studioHistory.index]===snapshot){updateHistoryButtons();return;}studioHistory.items=studioHistory.items.slice(0,studioHistory.index+1);studioHistory.items.push(snapshot);if(studioHistory.items.length>studioHistory.limit)studioHistory.items.shift();studioHistory.index=studioHistory.items.length-1;updateHistoryButtons();}
+function restoreStudioHistory(index){if(index<0||index>=studioHistory.items.length)return;studioHistory.restoring=true;try{const state=JSON.parse(studioHistory.items[index]);draft=normalize(state.draft);if(state.pageDraft&&typeof pageDraft!=="undefined")pageDraft=state.pageDraft;selectedSelector="";selectedDecorationId="";if($("studioDecorationControls"))$("studioDecorationControls").hidden=true;if($("studioElementControls"))$("studioElementControls").hidden=false;applyDraftToPreview();if(typeof renderBlockList==="function"&&typeof pageDraft!=="undefined"&&$("studioBlockList")){renderBlockList();renderBlockFields();}setStatus(index<studioHistory.index?"Undo applied. Save draft to keep this change.":"Redo applied. Save draft to keep this change.");studioHistory.index=index;}finally{studioHistory.restoring=false;updateHistoryButtons();}}
+function undoStudio(){if(studioHistory.index>0)restoreStudioHistory(studioHistory.index-1);}
+function redoStudio(){if(studioHistory.index<studioHistory.items.length-1)restoreStudioHistory(studioHistory.index+1);}
+
 function normalize(value){if(Array.isArray(value))return {elements:value,sectionOrder:[],theme:{}};return {elements:Array.isArray(value?.elements)?value.elements:[],sectionOrder:Array.isArray(value?.sectionOrder)?value.sectionOrder:[],theme:value?.theme&&typeof value.theme==="object"?value.theme:{},decorations:Array.isArray(value?.decorations)?value.decorations:[]};}
 function selectorFor(node){
  if(node.id)return "#"+CSS.escape(node.id);
@@ -773,5 +781,11 @@ frame.addEventListener("load",()=>{
 $("studioFullPageToggle")?.addEventListener("click",()=>setFullPagePreview(!fullPagePreview));
 frame.addEventListener("error",()=>setStatus("Live preview could not load. Check the website connection and refresh.",true));
 document.addEventListener("aurk:studio-workspace-open",event=>{if(!["studioPagesPanel","studioVisualEditor"].includes(event.detail?.id))return;const host=$("studioBlockList");if(!pageBuilderInitialized){if(host)host.textContent="Loading page sections…";pageMessage("Loading pages for the visual editor…");initPageBuilder().catch(error=>{pageBuilderInitialized=false;const message="Page list could not load: "+(error?.message||"Please retry.");pageMessage(message,true);if(host)host.textContent=message;setStatus(message,true);});}});
+$("studioUndo")?.addEventListener("click",undoStudio);
+$("studioRedo")?.addEventListener("click",redoStudio);
+document.addEventListener("input",event=>{if(event.target.closest?.("#studioVisualEditor,#studioThemePanel"))recordStudioHistory();});
+document.addEventListener("change",event=>{if(event.target.closest?.("#studioVisualEditor,#studioThemePanel"))recordStudioHistory();});
+document.addEventListener("click",event=>{if(event.target.closest?.("#studioUndo,#studioRedo"))return;if(event.target.closest?.("#studioVisualEditor,[data-studio-shape],#studioApplyTheme,#studioApply,#studioResetElement,#studioDeleteDecoration"))recordStudioHistory();});
+document.addEventListener("pointerup",event=>{if(event.target.closest?.("#studioClickShield"))recordStudioHistory();});
 setStatus("Starting Website Studio…");
-loadStudio().catch(error=>{console.error("Website Studio startup error:",error);setStatus("Website Studio could not start: "+(error?.message||"Unknown error"),true);});
+loadStudio().then(()=>{studioHistory.items=[];studioHistory.index=-1;recordStudioHistory();}).catch(error=>{console.error("Website Studio startup error:",error);setStatus("Website Studio could not start: "+(error?.message||"Unknown error"),true);});
