@@ -65,7 +65,11 @@ function applyItem(doc,item){
  if(item.padding!==undefined)node.style.padding=item.padding+"px";
  if(item.radius!==undefined)node.style.borderRadius=item.radius+"px";
  if(item.opacity!==undefined)node.style.opacity=String(item.opacity);
- if(item.backgroundImage!==undefined)node.style.backgroundImage=item.backgroundImage?"url("+JSON.stringify(item.backgroundImage)+")":"none";
+ if(item.backgroundCss!==undefined)node.style.backgroundImage=item.backgroundCss||"none";
+ else if(item.backgroundImage!==undefined)node.style.backgroundImage=item.backgroundImage?"url("+JSON.stringify(item.backgroundImage)+")":"none";
+ if(item.backgroundOverlay!==undefined){const overlay=Math.max(0,Math.min(0.9,Number(item.backgroundOverlay)||0));node.style.backgroundImage=overlay>0?"linear-gradient(rgba(0,0,0,"+overlay+"),rgba(0,0,0,"+overlay+"))"+(item.backgroundCss&&item.backgroundCss!=="none"?", "+item.backgroundCss:""):((item.backgroundCss&&item.backgroundCss!=="none")?item.backgroundCss:(item.backgroundImage?"url("+JSON.stringify(item.backgroundImage)+")":"none"));}
+ if(item.backdropBlur!==undefined)node.style.backdropFilter="blur("+Math.max(0,Math.min(24,Number(item.backdropBlur)||0))+"px)";
+ if(item.shadowBlur!==undefined)node.style.boxShadow=Number(item.shadowBlur)>0?"0 12px "+Number(item.shadowBlur)+"px "+(item.shadowColor||"#000000")+"55":"none";
  if(item.backgroundSize!==undefined)node.style.backgroundSize=item.backgroundSize;
  if(item.backgroundPosition!==undefined)node.style.backgroundPosition=item.backgroundPosition;
  if(item.objectFit!==undefined&&node.tagName==="IMG")node.style.objectFit=item.objectFit;
@@ -445,6 +449,11 @@ function populateControls(node){
  $("studioLetterSpacing").value=saved.letterSpacing??"";$("studioLineHeight").value=saved.lineHeight??"";
  $("studioFontStyle").value=saved.fontStyle||"";$("studioTextDecoration").value=saved.textDecoration||"";
  $("studioBackgroundImage").value=saved.backgroundImage||"";$("studioBackgroundSize").value=saved.backgroundSize||"";$("studioBackgroundPosition").value=saved.backgroundPosition||"";
+ $("studioBackgroundMode").value=saved.backgroundMode||((saved.backgroundImage||saved.backgroundCss)?"image":"solid");
+ $("studioElementGradientStart").value=saved.gradientStart||"#171717";$("studioElementGradientEnd").value=saved.gradientEnd||"#c9a45c";$("studioElementGradientAngle").value=String(saved.gradientAngle??135);
+ $("studioBackgroundOverlay").value=Math.round((saved.backgroundOverlay||0)*100);$("studioOverlayValue").textContent=$("studioBackgroundOverlay").value+"%";
+ $("studioBackdropBlur").value=saved.backdropBlur??0;$("studioBackdropBlurValue").textContent=$("studioBackdropBlur").value+"px";
+ $("studioShadowBlur").value=saved.shadowBlur??0;$("studioShadowColor").value=saved.shadowColor||"#000000";
  $("studioHidden").checked=!!saved.hidden||node.hidden;
  $("studioMoveUp").disabled=!node.matches("main > section[id]")||!node.previousElementSibling;
  $("studioMoveDown").disabled=!node.matches("main > section[id]")||!node.nextElementSibling;
@@ -471,7 +480,14 @@ function currentPatch(){
  item.opacity=Math.max(0,Math.min(1,Number($("studioOpacity").value)));
  const fontStyle=$("studioFontStyle").value;if(fontStyle)item.fontStyle=fontStyle;else delete item.fontStyle;
  const decoration=$("studioTextDecoration").value;if(decoration)item.textDecoration=decoration;else delete item.textDecoration;
- const bgImage=$("studioBackgroundImage").value.trim();if(bgImage&&/^https:\/\//i.test(bgImage))item.backgroundImage=bgImage;else delete item.backgroundImage;
+ const bgImage=$("studioBackgroundImage").value.trim(),bgMode=$("studioBackgroundMode").value;
+ item.backgroundMode=bgMode;
+ if(bgMode==="image"&&bgImage&&/^https:\/\//i.test(bgImage)){item.backgroundImage=bgImage;item.backgroundCss="url("+JSON.stringify(bgImage)+")";}
+ else if(bgMode==="gradient"){delete item.backgroundImage;item.backgroundCss="linear-gradient("+Number($("studioElementGradientAngle").value)+"deg, "+$("studioElementGradientStart").value+", "+$("studioElementGradientEnd").value+")";}
+ else {delete item.backgroundImage;item.backgroundCss="none";}
+ item.gradientStart=$("studioElementGradientStart").value;item.gradientEnd=$("studioElementGradientEnd").value;item.gradientAngle=Number($("studioElementGradientAngle").value);
+ item.backgroundOverlay=Number($("studioBackgroundOverlay").value)/100;item.backdropBlur=Number($("studioBackdropBlur").value);
+ item.shadowBlur=Number($("studioShadowBlur").value);item.shadowColor=$("studioShadowColor").value;
  const bgSize=$("studioBackgroundSize").value;if(bgSize)item.backgroundSize=bgSize;else delete item.backgroundSize;
  const bgPosition=$("studioBackgroundPosition").value;if(bgPosition)item.backgroundPosition=bgPosition;else delete item.backgroundPosition;
  if(studioUploadedFontUrl&&family===studioUploadedFontFamily)item.fontUrl=studioUploadedFontUrl;
@@ -641,6 +657,7 @@ $("studioDistributeVertical")?.addEventListener("click",()=>distributeStudioObje
 $("studioSnapGrid")?.addEventListener("change",event=>{studioSnapToGrid=event.target.checked;setStatus(studioSnapToGrid?"Snap to grid enabled (10px).":"Snap to grid disabled.");});
 $("studioDecorationType")?.addEventListener("change",updateStudioDecoration);
 ["studioDecorationX","studioDecorationY","studioDecorationWidth","studioDecorationHeight","studioDecorationFill","studioDecorationBorder","studioDecorationBorderWidth","studioDecorationRadius","studioDecorationOpacity"].forEach(id=>$(id)?.addEventListener("input",()=>{if(id==="studioDecorationOpacity")$("studioDecorationOpacityValue").textContent=Math.round(Number($(id).value)*100)+"%";updateStudioDecoration();}));
+["studioBackgroundOverlay","studioBackdropBlur"].forEach(id=>$(id)?.addEventListener("input",()=>{const overlay=$("studioBackgroundOverlay").value; $("studioOverlayValue").textContent=overlay+"%";$("studioBackdropBlurValue").textContent=$("studioBackdropBlur").value+"px";}));
 $("studioApply")?.addEventListener("click",applyCurrent);
 $("studioResetElement")?.addEventListener("click",resetCurrent);
 $("studioSaveDraft")?.addEventListener("click",()=>saveDraft(false));
