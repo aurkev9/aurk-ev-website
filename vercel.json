@@ -1,16 +1,17 @@
 {
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "product",
-          "value": "(?<product>[^&]+)"
-        }
-      ],
-      "destination": "/api/product?product=$product"
+      "source": "/compare",
+      "destination": "/#compare",
+      "permanent": false
     },
+    {
+      "source": "/compare.html",
+      "destination": "/#compare",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
