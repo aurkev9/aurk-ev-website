@@ -1740,3 +1740,6 @@ body.admin-body .studio-controls {
     overflow: visible !important;
   }
 }
+
+/* Website Studio shape library */
+.studio-shape-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:310px;overflow:auto;padding:2px}.studio-shape-buttons button{font-size:10px!important;text-align:left;white-space:normal;min-height:34px}.studio-shape-toolbox>div:first-child p{font-size:10px;line-height:1.5;color:#777}
