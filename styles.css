@@ -1952,3 +1952,44 @@ body.admin-body .studio-controls {
  #section-website-studio .studio-preview-area{grid-column:1;grid-row:3}
  #section-website-studio .studio-controls{grid-column:1;grid-row:4}
 }
+
+/* AUR-K Website Studio Dashboard */
+#section-website-studio .studio-dashboard{display:grid;gap:22px;margin:0 0 24px;padding:24px;border:1px solid #3b3933;border-radius:18px;background:radial-gradient(ellipse at 8% 0%,#3a3122 0,transparent 42%),linear-gradient(145deg,#1d1e20,#141517);color:#eee8dc;box-shadow:0 18px 44px #0002}
+#section-website-studio .studio-dashboard-welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+#section-website-studio .studio-dashboard-welcome small,#section-website-studio .studio-dashboard-section-head small{color:#d0ad70;font-size:9px;font-weight:900;letter-spacing:1.8px}
+#section-website-studio .studio-dashboard-welcome h2{margin:7px 0;font-size:clamp(23px,3vw,34px);letter-spacing:-.8px;color:#f4ecde}
+#section-website-studio .studio-dashboard-welcome p{margin:0;color:#bdb5a7;font-size:13px}
+#section-website-studio .studio-dashboard-status{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #514936;border-radius:30px;background:#29261f;color:#e5d3ae;font-size:10px;font-weight:800;white-space:nowrap}
+#section-website-studio .studio-dashboard-live-dot{width:7px;height:7px;border-radius:50%;background:#91bd8b;box-shadow:0 0 10px #91bd8b88}
+#section-website-studio .studio-dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#section-website-studio .studio-dashboard-stats article{display:grid;gap:6px;min-width:0;padding:15px;border:1px solid #3d3b36;border-radius:12px;background:#242528}
+#section-website-studio .studio-dashboard-stats article>small{color:#b9b1a3;font-size:10px;font-weight:750}
+#section-website-studio .studio-dashboard-stats article>strong{overflow:hidden;color:#f0d8a8;font-size:17px;text-overflow:ellipsis;white-space:nowrap}
+#section-website-studio .studio-dashboard-stats article>span:last-child{color:#938d82;font-size:9px}
+#section-website-studio .studio-dashboard-stat-icon,#section-website-studio .studio-dashboard-card-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid #645338;border-radius:10px;background:#342d22;color:#e5c58d;font-size:17px}
+#section-website-studio .studio-dashboard-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+#section-website-studio .studio-dashboard-section-head h3{margin:5px 0 0;color:#f1e9db;font-size:17px}
+#section-website-studio .studio-dashboard-section-head>span{color:#a69d8e;font-size:10px}
+#section-website-studio .studio-dashboard-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#section-website-studio .studio-dashboard-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:155px;padding:16px;border:1px solid #3d3b36;border-radius:12px;background:#242528;color:#eee8dc;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+#section-website-studio .studio-dashboard-card:hover{transform:translateY(-2px);border-color:#9a7845;background:#2b2925}
+#section-website-studio .studio-dashboard-card>span:nth-child(2){display:grid;gap:5px}
+#section-website-studio .studio-dashboard-card strong{font-size:13px;color:#f0e8d9}
+#section-website-studio .studio-dashboard-card small{color:#aaa397;font-size:10px;line-height:1.5}
+#section-website-studio .studio-dashboard-card>b{margin-top:auto;color:#d7b77d;font-size:10px}
+#section-website-studio .studio-dashboard-card-featured,#section-website-studio .studio-dashboard-featured{background:linear-gradient(145deg,#3b3020,#29251e);border-color:#79603b}
+#section-website-studio .studio-dashboard-bottom{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,.8fr);gap:12px}
+#section-website-studio .studio-dashboard-recent,#section-website-studio .studio-dashboard-publish{min-width:0;padding:16px;border:1px solid #3d3b36;border-radius:12px;background:#202124}
+#section-website-studio .studio-dashboard-section-head button,#section-website-studio .studio-dashboard-page-row button,#section-website-studio .studio-dashboard-publish button{padding:8px 10px;border:1px solid #78603b;border-radius:7px;background:#342d22;color:#e6ca98;font-size:10px;font-weight:800;cursor:pointer}
+#section-website-studio .studio-dashboard-page-list{display:grid;gap:6px;margin-top:12px}
+#section-website-studio .studio-dashboard-page-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:9px;border:1px solid #383733;border-radius:8px;background:#252629}
+#section-website-studio .studio-dashboard-page-row strong{overflow:hidden;color:#eee8dc;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+#section-website-studio .studio-dashboard-page-row span{color:#a49b8d;font-size:10px}
+#section-website-studio .studio-dashboard-page-list>span{color:#aaa397;font-size:11px}
+#section-website-studio .studio-dashboard-publish{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:linear-gradient(145deg,#30291f,#202124)}
+#section-website-studio .studio-dashboard-publish h3{margin:0;color:#f0e8d9;font-size:15px}
+#section-website-studio .studio-dashboard-publish p{margin:0;color:#aaa397;font-size:10px;line-height:1.6}
+#section-website-studio .studio-dashboard-publish button{margin-top:auto;background:#b99558;color:#171717;border-color:#b99558}
+#section-website-studio.studio-page-mode .studio-dashboard{display:none!important}
+@media(max-width:900px){#section-website-studio .studio-dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#section-website-studio .studio-dashboard-bottom{grid-template-columns:1fr}}
+@media(max-width:600px){#section-website-studio .studio-dashboard{padding:16px;gap:16px}#section-website-studio .studio-dashboard-welcome{flex-direction:column}#section-website-studio .studio-dashboard-stats{grid-template-columns:1fr}#section-website-studio .studio-dashboard-cards{grid-template-columns:1fr}#section-website-studio .studio-dashboard-card{min-height:125px}#section-website-studio .studio-dashboard-page-row{grid-template-columns:minmax(0,1fr) auto}#section-website-studio .studio-dashboard-page-row span{display:none}}
