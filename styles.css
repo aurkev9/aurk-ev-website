@@ -2169,3 +2169,14 @@ body.storefront .floating-whatsapp{border-radius:2px}
  body.storefront .contact-v2{padding:68px 22px}
  body.storefront .contact-card-v2{padding:22px}
 }
+
+
+/* AUR-K brand palette — consistently applied across the EVEON-inspired storefront */
+body.storefront{--aurk-charcoal:#11110f;--aurk-gold:#c9a45c;--aurk-champagne:#e5cc96;--aurk-ivory:#f7f6f2;--aurk-stone:#e7e1d6}
+body.storefront .eyebrow,body.storefront .section-heading h2 em,body.storefront .journey-heading h2 em,body.storefront .why-content h2 em,body.storefront .story-copy h2 em,body.storefront .reviews-heading h2 em,body.storefront .contact-copy h2 em{color:var(--aurk-gold)}
+body.storefront .btn-gold,body.storefront .product-order-btn,body.storefront .add-btn{background:var(--aurk-gold);color:var(--aurk-charcoal);border-color:var(--aurk-gold)}
+body.storefront .btn-gold:hover,body.storefront .product-order-btn:hover,body.storefront .add-btn:hover{background:var(--aurk-champagne);border-color:var(--aurk-champagne)}
+body.storefront .filter.active{background:var(--aurk-charcoal);border-color:var(--aurk-charcoal);color:var(--aurk-champagne)}
+body.storefront input:focus,body.storefront select:focus,body.storefront textarea:focus{border-color:var(--aurk-gold);outline-color:var(--aurk-gold);box-shadow:0 0 0 3px rgba(201,164,92,.16)}
+body.storefront .journey-step a:hover,body.storefront .journey-footer a:hover,body.storefront .inline-link:hover{color:#8e6c36}
+body.storefront .floating-whatsapp{background:var(--aurk-gold);color:var(--aurk-charcoal);border:1px solid var(--aurk-gold)}
