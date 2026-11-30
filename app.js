@@ -265,6 +265,31 @@ function renderProductDetail(product){
  });
  if(footer)footer.hidden=false;
 }
+// Keep the homepage available whenever the URL is not a product-detail route.
+// This prevents a stale hidden state from blanking the storefront after navigation,
+// browser Back/Forward, or a page restored from the browser cache.
+function restoreStorefrontRoute(){
+ const hasProduct=new URLSearchParams(window.location.search).has('product');
+ if(hasProduct)return;
+ const main=document.getElementById('storefrontMain');
+ const page=document.getElementById('productDetailPage');
+ const footer=document.querySelector('.footer-v2');
+ if(main)main.hidden=false;
+ if(page)page.hidden=true;
+ if(footer)footer.hidden=false;
+ const siteNav=document.getElementById('nav');
+ siteNav?.querySelectorAll('a[href^="/#"]').forEach(link=>{
+  link.setAttribute('href',link.getAttribute('href').slice(1));
+ });
+ const brandLink=document.querySelector('.site-header .brand');
+ if(brandLink)brandLink.setAttribute('href','#home');
+ if(document.title.includes(' | AUR-K EV Electric Scooters Faisalabad'))
+  document.title='AUR-K EV | Electric Scooters in Faisalabad';
+}
+window.addEventListener('pageshow',restoreStorefrontRoute);
+window.addEventListener('popstate',restoreStorefrontRoute);
+window.addEventListener('hashchange',restoreStorefrontRoute);
+
 function openRequestedProduct(){
  const productId=new URLSearchParams(window.location.search).get('product');
  if(productId===null)return;
