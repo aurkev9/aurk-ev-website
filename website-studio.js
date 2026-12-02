@@ -676,6 +676,7 @@ async function loadStudio(){
 async function saveDraft(publish=false){
  if(selectedSelector){const pending=currentPatch();if(pending){const index=draft.elements.findIndex(item=>item.selector===selectedSelector);if(index>=0)draft.elements[index]=pending;else draft.elements.push(pending);applyItem(frame.contentDocument,pending);}}
  const button=publish?$("studioPublish"):$("studioSaveDraft");if(button)button.disabled=true;setStatus(publish?"Publishing page design…":"Saving page design…");
+ try{
  const user=(await supabase.auth.getUser()).data.user;
  const isCustomPage=activeVisualTarget.type==="custom"&&activeStudioPage;
  if(activeVisualTarget.type==="product"){
@@ -719,6 +720,12 @@ async function saveDraft(publish=false){
   await loadVersions();
  }
  if(button)button.disabled=false;
+ }catch(error){
+  console.error("Website Studio save failed:",error);
+  setStatus((publish?"Publishing":"Saving")+" failed: "+(error?.message||"Please try again."),true);
+ }finally{
+  if(button)button.disabled=false;
+ }
 }
 async function loadVersions(){
  const host=$("studioVersions");if(!host)return;
