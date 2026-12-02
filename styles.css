@@ -2169,3 +2169,15 @@ body.storefront .floating-whatsapp{border-radius:2px}
  body.storefront .contact-v2{padding:68px 22px}
  body.storefront .contact-card-v2{padding:22px}
 }
+
+
+/* Website Studio: keep save and publish controls beside the visual editor */
+#section-website-studio .studio-editor-publish-bar{position:sticky;top:116px;z-index:23;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px;padding:13px 16px;border:1px solid #d9c9a8;border-radius:12px;background:#fffdf8;box-shadow:0 8px 24px #17120b12}
+#section-website-studio .studio-editor-publish-bar>div:first-child{display:grid;gap:3px}
+#section-website-studio .studio-editor-publish-bar strong{font-size:13px;color:#27231d}
+#section-website-studio .studio-editor-publish-bar small{font-size:11px;color:#746b5d;line-height:1.45}
+#section-website-studio .studio-editor-publish-actions{display:flex;gap:9px;flex-wrap:wrap}
+#section-website-studio .studio-editor-publish-actions button{min-height:40px;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:850;cursor:pointer}
+#section-website-studio .studio-editor-publish-actions .studio-editor-save-button{border:1px solid #bca77e;background:#fff;color:#4d402c}
+#section-website-studio .studio-editor-publish-actions .studio-editor-publish-button{border:1px solid #b99558;background:#b99558;color:#171717}
+@media(max-width:650px){#section-website-studio .studio-editor-publish-bar{top:8px;align-items:stretch;flex-direction:column}#section-website-studio .studio-editor-publish-actions{display:grid;grid-template-columns:1fr 1fr}}
