@@ -2655,3 +2655,22 @@ body.storefront .hero-image-frame img{
     filter:brightness(1.42) saturate(1.12) contrast(1.04)!important;
   }
 }
+
+
+/* Stronger homepage photo lift: keep text contrast on the left, brighten scooter on the right */
+body.storefront .hero-image-frame:before{
+  background:linear-gradient(90deg,rgba(9,43,22,.72) 0%,rgba(9,43,22,.34) 20%,rgba(9,43,22,.04) 48%,transparent 68%)!important;
+}
+body.storefront .hero-image-frame:after{display:none!important;opacity:0!important}
+body.storefront .hero-image-frame img{
+  opacity:1!important;
+  filter:brightness(1.78) saturate(1.18) contrast(1.06)!important;
+}
+@media(max-width:700px){
+  body.storefront .hero-image-frame:before{
+    background:linear-gradient(0deg,rgba(9,43,22,.82) 0%,rgba(9,43,22,.30) 22%,rgba(9,43,22,.04) 48%,transparent 66%)!important;
+  }
+  body.storefront .hero-image-frame img{
+    filter:brightness(1.82) saturate(1.18) contrast(1.06)!important;
+  }
+}
