@@ -95,9 +95,60 @@ async function addNavigationPages(){
   nav.querySelectorAll('a[href^="#"]').forEach(link=>{link.href="/"+link.getAttribute("href");});
  }
 }
+const STUDIO_THEME_PRESETS={
+ original:{label:"Original Black & Gold",gold:"#c9a45c",paper:"#f5f3ee",ink:"#171717",dark:"#101010",dark2:"#24211b",pale:"#eeeae1",border:"#e8e5de",buttonText:"#111111"},
+ navy:{label:"Midnight Navy & Silver",gold:"#b9c4d0",paper:"#f2f5f8",ink:"#17212d",dark:"#101b2b",dark2:"#253a52",pale:"#e9eff5",border:"#d4dce5",buttonText:"#101b2b"},
+ burgundy:{label:"Royal Burgundy & Champagne",gold:"#d8bd8b",paper:"#f7f2ed",ink:"#2b1b1d",dark:"#2a1017",dark2:"#4a1d2a",pale:"#f2e8e2",border:"#e2d3c8",buttonText:"#2a1017"},
+ racing:{label:"Carbon Black & Racing Red",gold:"#e04b42",paper:"#f5f3f0",ink:"#202020",dark:"#151515",dark2:"#35201f",pale:"#f4e9e6",border:"#e3d8d5",buttonText:"#151515"},
+ sand:{label:"Desert Sand & Bronze",gold:"#ad8150",paper:"#f3eee5",ink:"#2c261f",dark:"#28221c",dark2:"#4b3b2c",pale:"#eae0d1",border:"#ded1bf",buttonText:"#241b12"}
+};
+function studioPresetCss(theme){
+ const p=STUDIO_THEME_PRESETS[theme?.preset];if(!p)return "";
+ const css=[
+  `body.storefront{--gold:${p.gold};--paper:${p.paper};--ink:${p.ink};--studio-theme-dark:${p.dark};--studio-theme-dark2:${p.dark2};--studio-theme-pale:${p.pale};--studio-theme-border:${p.border};--studio-theme-button:${p.buttonText};background:${p.paper}!important;color:${p.ink}!important}`,
+  `body.storefront .premium-topbar,body.storefront .footer-v2,body.storefront .why-v2{background:${p.dark}!important;color:#f7f5f0!important}`,
+  `body.storefront .site-header{background:${p.paper}!important;border-color:${p.border}!important}`,
+  `body.storefront .site-header nav a,body.storefront .cart-button{color:${p.ink}!important}`,
+  `body.storefront .hero-v2{background:linear-gradient(112deg,${p.dark} 0%,${p.dark2} 100%)!important;color:#fff!important}`,
+  `body.storefront .hero-v2:after{background:radial-gradient(ellipse at 78% 48%,${p.gold}44,transparent 48%)!important}`,
+  `body.storefront .hero-v2 h1,body.storefront .hero-v2 .hero-lead,body.storefront .hero-v2 .hero-proof span,body.storefront .why-v2 h2,body.storefront .why-v2 p{color:#f7f5f0!important}`,
+  `body.storefront .hero-v2 .hero-index,body.storefront .hero-v2 .hero-stamp strong{color:${p.gold}!important}`,
+  `body.storefront .btn-gold,body.storefront .product-order-btn,body.storefront .contact-card-v2 .btn,body.storefront .marquee-band{background:${p.gold}!important;border-color:${p.gold}!important;color:${p.buttonText}!important}`,
+  `body.storefront .trust-strip-v2,body.storefront .customer-journey,body.storefront .collection-v2,body.storefront .competitor-compare,body.storefront .reviews-v2,body.storefront .aurk-story,body.storefront .contact-v2{background:${p.paper}!important;color:${p.ink}!important}`,
+  `body.storefront .trust-strip-v2 article,body.storefront .journey-step,body.storefront .product-card-luxury,body.storefront .review-form-card,body.storefront .compare-picker{background:#fff!important;border-color:${p.border}!important}`,
+  `body.storefront .journey-icon{background:${p.pale}!important;border-color:${p.border}!important;color:${p.ink}!important}`,
+  `body.storefront .journey-number,body.storefront .trust-icon,body.storefront .journey-step a,body.storefront .journey-footer a,body.storefront .section-eyebrow,body.storefront .story-values strong,body.storefront .contact-copy a{color:${p.gold}!important}`,
+  `body.storefront .filter{background:#fff!important;border-color:${p.border}!important;color:${p.ink}!important}`,
+  `body.storefront .filter.active{background:${p.dark}!important;border-color:${p.gold}!important;color:#fff!important}`,
+  `body.storefront .product-details-btn{background:${p.pale}!important;border-color:${p.border}!important;color:${p.ink}!important}`,
+  `body.storefront .why-v2{background:linear-gradient(125deg,${p.dark},${p.dark2})!important}`,
+  `body.storefront .why-v2 .why-points article>span{color:${p.gold}!important}`,
+  `body.storefront .aurk-story{background:${p.paper}!important}body.storefront .story-photo-wrap{background:${p.pale}!important}`,
+  `body.storefront .story-values>div{border-color:${p.border}!important}`,
+  `body.storefront .contact-v2{background:${p.pale}!important}`,
+  `body.storefront .contact-card-v2{background:linear-gradient(135deg,${p.dark},${p.dark2})!important;border-color:${p.gold}!important;color:#f7f5f0!important}`,
+  `body.storefront .contact-card-v2 *{color:inherit}body.storefront .contact-card-v2 .btn{color:${p.buttonText}!important}`,
+  `body.storefront .footer-v2{border-top:1px solid ${p.gold}55!important}body.storefront .footer-v2 a{color:${p.gold}!important}`,
+  `body.storefront .floating-whatsapp{background:${p.gold}!important;color:${p.buttonText}!important;border-color:${p.gold}!important}`,
+  `body.storefront input,body.storefront select,body.storefront textarea{border-color:${p.border}!important;color:${p.ink}!important}`,
+  `body.storefront input:focus,body.storefront select:focus,body.storefront textarea:focus{border-color:${p.gold}!important;box-shadow:0 0 0 3px ${p.gold}26!important}`,
+  `body.storefront .cart-drawer,body.storefront .order-modal-card,body.storefront .product-modal-card{background:${p.paper}!important;border-color:${p.border}!important}`,
+  `body.storefront .aurk-footer{background:linear-gradient(135deg,${p.dark},${p.dark2})!important;color:#f7f5f0!important;border-top-color:${p.gold}55!important}`,
+  `body.storefront .aurk-footer-tagline,body.storefront .aurk-footer-cta,body.storefront .aurk-footer-column a:hover,body.storefront .aurk-footer-contact a[href^="tel:"],body.storefront .aurk-back-top{color:${p.gold}!important}`,
+  `body.storefront .aurk-footer-cta{border-color:${p.gold}88!important;background:${p.gold}18!important}body.storefront .aurk-footer-column h3{color:#fff!important}`,
+  `body.storefront .aurk-footer-column a,body.storefront .aurk-footer-column p,body.storefront .aurk-footer-about{color:#c5c1b8!important}body.storefront .aurk-footer-bottom{border-color:${p.gold}33!important}`
+ ].join("\n");
+ return css;
+}
+function applyStudioPreset(doc,theme){
+ if(!doc)return;
+ let style=doc.getElementById("aurk-studio-theme-preset");
+ if(!style){style=doc.createElement("style");style.id="aurk-studio-theme-preset";doc.head.append(style);}
+ style.textContent=studioPresetCss(theme);
+}
 function applyVisualContent(raw){
  const content=raw&&typeof raw==="object"?raw:{};
- if(content.theme&&typeof content.theme==="object"){const theme=content.theme;if(theme.gold)document.documentElement.style.setProperty("--gold",theme.gold);if(theme.paper)document.documentElement.style.setProperty("--paper",theme.paper);if(theme.ink)document.documentElement.style.setProperty("--ink",theme.ink);const gold=theme.gold||"#c9a45c",strength=Math.max(4,Math.min(32,Number(theme.patternOpacity??14))),soft="color-mix(in srgb, "+gold+" "+strength+"%, transparent)";let pattern="none";switch(theme.pattern){case "dots":pattern="radial-gradient(circle, "+soft+" 1.25px, transparent 1.6px)";document.body.style.backgroundSize="24px 24px";break;case "grid":pattern="linear-gradient("+soft+" 1px, transparent 1px),linear-gradient(90deg, "+soft+" 1px, transparent 1px)";document.body.style.backgroundSize="36px 36px";break;case "diagonal":pattern="repeating-linear-gradient(135deg, transparent 0 17px, "+soft+" 18px 19px, transparent 20px 37px)";break;case "circles":pattern="radial-gradient(circle at 12% 18%, "+soft+" 0 75px, transparent 77px),radial-gradient(circle at 88% 72%, "+soft+" 0 105px, transparent 107px)";break;case "diamonds":pattern="repeating-linear-gradient(45deg, transparent 0 17px, "+soft+" 18px 19px, transparent 20px 36px),repeating-linear-gradient(-45deg, transparent 0 17px, "+soft+" 18px 19px, transparent 20px 36px)";break;case "waves":pattern="radial-gradient(ellipse at 50% 0%, transparent 0 28px, "+soft+" 29px 30px, transparent 31px 48px, "+soft+" 49px 50px, transparent 51px 70px)";document.body.style.backgroundSize="180px 120px";break;}document.body.style.backgroundImage=pattern;document.body.style.backgroundAttachment="fixed";}
+ if(content.theme&&typeof content.theme==="object"){const theme=content.theme;applyStudioPreset(document,theme);if(theme.gold)document.documentElement.style.setProperty("--gold",theme.gold);if(theme.paper)document.documentElement.style.setProperty("--paper",theme.paper);if(theme.ink)document.documentElement.style.setProperty("--ink",theme.ink);const gold=theme.gold||"#c9a45c",strength=Math.max(4,Math.min(32,Number(theme.patternOpacity??14))),soft="color-mix(in srgb, "+gold+" "+strength+"%, transparent)";let pattern="none";switch(theme.pattern){case "dots":pattern="radial-gradient(circle, "+soft+" 1.25px, transparent 1.6px)";document.body.style.backgroundSize="24px 24px";break;case "grid":pattern="linear-gradient("+soft+" 1px, transparent 1px),linear-gradient(90deg, "+soft+" 1px, transparent 1px)";document.body.style.backgroundSize="36px 36px";break;case "diagonal":pattern="repeating-linear-gradient(135deg, transparent 0 17px, "+soft+" 18px 19px, transparent 20px 37px)";break;case "circles":pattern="radial-gradient(circle at 12% 18%, "+soft+" 0 75px, transparent 77px),radial-gradient(circle at 88% 72%, "+soft+" 0 105px, transparent 107px)";break;case "diamonds":pattern="repeating-linear-gradient(45deg, transparent 0 17px, "+soft+" 18px 19px, transparent 20px 36px),repeating-linear-gradient(-45deg, transparent 0 17px, "+soft+" 18px 19px, transparent 20px 36px)";break;case "waves":pattern="radial-gradient(ellipse at 50% 0%, transparent 0 28px, "+soft+" 29px 30px, transparent 31px 48px, "+soft+" 49px 50px, transparent 51px 70px)";document.body.style.backgroundSize="180px 120px";break;}document.body.style.backgroundImage=pattern;document.body.style.backgroundAttachment="fixed";}
  (Array.isArray(content.elements)?content.elements:[]).forEach(item=>{
   let target;try{target=document.querySelector(item.selector);}catch{return;}
   if(!target)return;
