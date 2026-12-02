@@ -2610,3 +2610,30 @@ body.admin-body .admin-view textarea:focus{outline-offset:1px}
  body.admin-body .admin-card{padding:14px}
  body.admin-body .section-intro{align-items:flex-start;gap:10px}
 }
+
+
+/* Admin workspace: horizontal header navigation (layout only; retain brand fonts and colours) */
+.admin-app{display:block!important;min-height:100vh}
+.admin-sidebar.admin-main-nav{position:sticky;top:0;z-index:100;width:100%;min-height:0;height:auto;display:flex;flex-direction:column;gap:10px;padding:12px 22px;overflow:visible}
+.admin-main-nav .admin-nav-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.admin-main-nav .admin-brand{flex:0 0 auto}
+.admin-main-nav .sidebar-label{margin:0;white-space:nowrap}
+.admin-main-nav .admin-nav{display:flex;flex-direction:row;align-items:center;gap:6px;width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0 7px;scrollbar-width:thin}
+.admin-main-nav .nav-item{flex:0 0 auto;white-space:nowrap;width:auto}
+.admin-main-nav .sidebar-bottom{position:absolute;right:22px;top:14px;display:flex;align-items:center;gap:14px}
+.admin-main-nav .sidebar-bottom small{display:none}
+.admin-workspace{width:100%;min-width:0}
+.admin-topbar{position:relative}
+.admin-main-nav .nav-item[hidden]{display:none!important}
+@media(max-width:900px){
+ .admin-sidebar.admin-main-nav{padding:10px 14px}
+ .admin-main-nav .sidebar-bottom{position:static;align-self:flex-end;padding:0}
+ .admin-main-nav .admin-nav{gap:5px}
+}
+@media(max-width:600px){
+ .admin-main-nav .admin-nav{margin:0 -2px;width:calc(100% + 4px)}
+ .admin-main-nav .nav-item{font-size:12px;padding:9px 11px}
+ .admin-main-nav .admin-nav-top{align-items:flex-start}
+ .admin-main-nav .sidebar-bottom{align-self:flex-start}
+ .admin-topbar .mobile-menu{display:none}
+}
