@@ -2232,3 +2232,43 @@ body.storefront .floating-whatsapp{box-shadow:0 8px 24px rgba(0,0,0,.18)}
 @media(prefers-reduced-motion:reduce){
  body.storefront *,body.storefront *:before,body.storefront *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+ 
+/* AUR-K ELECTRIC GREEN + GRAPHITE luxury palette */
+body.storefront{
+ --aurk-electric:#39d353;
+ --aurk-electric-deep:#168a3b;
+ --aurk-green-pale:#eaf7ed;
+ --aurk-grey:#737b76;
+ --aurk-graphite:#171a18;
+}
+body.storefront .premium-topbar{color:#d9f2de}
+body.storefront .site-header nav a:after{background:var(--aurk-electric)}
+body.storefront .cart-button{border-color:var(--aurk-electric);color:#176b32}
+body.storefront .hero-v2:after{background:radial-gradient(ellipse at 78% 48%,rgba(57,211,83,.16),transparent 42%)}
+body.storefront .hero-stamp{border-color:rgba(57,211,83,.55);color:#e5f8e8}
+body.storefront .hero-stamp strong,body.storefront .hero-index{color:#8ef29e}
+body.storefront .btn-gold{background:var(--aurk-electric);border-color:var(--aurk-electric);color:#102014}
+body.storefront .btn-gold:hover{background:#59e66d;border-color:#59e66d}
+body.storefront .marquee-band{background:var(--aurk-electric);color:#102014}
+body.storefront .trust-icon{color:var(--aurk-electric-deep)}
+body.storefront .journey-number{color:var(--aurk-electric-deep)}
+body.storefront .journey-icon{background:var(--aurk-green-pale);border-color:#ccebd2;color:var(--aurk-electric-deep)}
+body.storefront .journey-step a,body.storefront .journey-footer a{color:var(--aurk-electric-deep)}
+body.storefront .filter.active{background:#202522;border-color:var(--aurk-electric);color:#a5f4b0}
+body.storefront .filter:hover{border-color:var(--aurk-electric)}
+body.storefront .product-card-luxury:hover{border-color:#c8e9ce}
+body.storefront .product-details-btn,body.storefront .product-order-btn{border-color:var(--aurk-electric)}
+body.storefront .product-order-btn{background:var(--aurk-electric);color:#102014}
+body.storefront .compare-picker{border-color:#dce6de}
+body.storefront .why-points article>span{color:#83e994}
+body.storefront .story-values>div{border-color:rgba(22,138,59,.2)}
+body.storefront .review-form-card{border-color:#dce6de}
+body.storefront .contact-card-v2{border-color:rgba(57,211,83,.45)}
+body.storefront .footer-v2{border-top-color:#285b35}
+body.storefront .footer-v2 a{color:#8ee99c}
+body.storefront .floating-whatsapp{background:var(--aurk-electric);color:#102014}
+body.storefront a:focus-visible,body.storefront button:focus-visible,body.storefront input:focus-visible,body.storefront select:focus-visible,body.storefront textarea:focus-visible{outline:2px solid var(--aurk-electric);outline-offset:3px}
+@media(max-width:640px){
+ body.storefront .hero-stamp{border-color:rgba(57,211,83,.5)}
+}
