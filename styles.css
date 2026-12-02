@@ -2272,3 +2272,81 @@ body.storefront a:focus-visible,body.storefront button:focus-visible,body.storef
 @media(max-width:640px){
  body.storefront .hero-stamp{border-color:rgba(57,211,83,.5)}
 }
+
+
+/* AUR-K EV — mobile-first usability and responsive refinements */
+@media(max-width:800px){
+ body.storefront{overflow-x:hidden}
+ body.storefront .site-header{display:flex;gap:10px;padding-left:16px;padding-right:16px}
+ body.storefront .site-header .menu-toggle{display:inline-flex;align-items:center;justify-content:center;order:2;width:44px;height:44px;min-width:44px;margin-left:auto;border:1px solid #dce5dc;border-radius:4px;color:#176b32;background:#fff}
+ body.storefront .site-header nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:30;max-height:calc(100vh - 82px);overflow-y:auto;padding:12px 20px 20px;background:#fbfaf7;border-top:1px solid #e5e9e4;border-bottom:1px solid #dce5dc;box-shadow:0 14px 24px rgba(0,0,0,.1);flex-direction:column;gap:0}
+ body.storefront .site-header nav.show{display:flex}
+ body.storefront .site-header nav a{display:flex;align-items:center;min-height:46px;padding:10px 4px;border-bottom:1px solid #ecefe9;font-size:13px}
+ body.storefront .site-header nav a:last-child{border-bottom:0}
+ body.storefront .cart-button{order:3;min-height:42px;padding:9px 10px;white-space:nowrap;font-size:10px}
+ body.storefront .brand-logo{max-width:100%;object-fit:contain}
+ body.storefront .hero-proof{flex-wrap:wrap}
+ body.storefront .hero-proof>div{min-width:0;flex:1 1 28%}
+ body.storefront .catalog-tools{display:grid;grid-template-columns:1fr;gap:12px}
+ body.storefront .catalog-search,body.storefront .catalog-sort{width:100%;min-width:0}
+ body.storefront .catalog-search input,body.storefront .catalog-sort select{width:100%;min-width:0;min-height:44px}
+ body.storefront .filters{max-width:100%;padding-bottom:5px;scrollbar-width:thin}
+ body.storefront .filter{min-height:42px;white-space:nowrap}
+ body.storefront .compare-picker{display:grid;grid-template-columns:1fr;gap:14px}
+ body.storefront .compare-picker label,body.storefront .compare-picker select{width:100%;min-width:0}
+ body.storefront .compare-picker select{min-height:44px}
+ body.storefront .compare-picker .btn{width:100%;min-height:46px}
+ body.storefront .review-form-card,body.storefront .contact-card-v2{min-width:0;width:100%}
+ body.storefront .review-form input,body.storefront .review-form select,body.storefront .review-form textarea{width:100%;min-height:44px}
+ body.storefront .review-form textarea{min-height:110px}
+ body.storefront .order-modal{padding:12px;align-items:flex-start;overflow-y:auto}
+ body.storefront .order-modal-card{width:100%;max-width:560px;max-height:none;margin:12px auto;padding:18px}
+ body.storefront .customer-order-form input,body.storefront .customer-order-form select,body.storefront .customer-order-form textarea{width:100%;min-width:0;min-height:44px}
+ body.storefront .customer-order-form .btn{width:100%;min-height:48px}
+ body.storefront .cart-drawer{width:min(100%,460px);padding:20px; padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ body.storefront .cart-bottom .checkout{min-height:48px}
+ body.storefront .floating-whatsapp{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:46px;padding:12px 15px;z-index:25}
+ body.storefront .footer-v2{padding-left:20px;padding-right:20px}
+}
+@media(max-width:480px){
+ body.storefront .premium-topbar{min-height:32px;height:auto;padding:7px 12px;gap:8px;font-size:8px;letter-spacing:.7px}
+ body.storefront .topbar-location{font-size:8px}
+ body.storefront .topbar-message{display:none}
+ body.storefront .topbar-contact{font-size:8px;text-align:right}
+ body.storefront .site-header{height:66px;padding-left:12px;padding-right:12px;gap:7px}
+ body.storefront .brand-logo{width:112px;height:50px}
+ body.storefront .site-header .menu-toggle{width:40px;height:40px;min-width:40px}
+ body.storefront .cart-button{padding:8px 8px;font-size:9px}
+ body.storefront .cart-button span{width:18px;height:18px;margin-left:4px}
+ body.storefront .hero-v2{min-height:640px;padding:42px 18px 32px}
+ body.storefront .hero-v2 h1{font-size:clamp(39px,11.2vw,52px);letter-spacing:-.06em}
+ body.storefront .hero-actions{align-items:stretch;flex-direction:column;gap:15px;margin:24px 0 30px}
+ body.storefront .hero-actions .btn{width:100%;min-height:48px}
+ body.storefront .hero-call{display:block;padding:8px 0}
+ body.storefront .hero-proof{gap:8px;padding-top:16px}
+ body.storefront .hero-proof>div{flex:1 1 29%}
+ body.storefront .hero-proof b{font-size:17px}
+ body.storefront .hero-proof span{font-size:8px;line-height:1.35}
+ body.storefront .marquee-band{gap:14px;padding:16px 12px;overflow:hidden;white-space:nowrap;font-size:7px;letter-spacing:1px}
+ body.storefront .trust-strip-v2{grid-template-columns:1fr 1fr}
+ body.storefront .trust-strip-v2 article{min-width:0}
+ body.storefront .section-heading h2,body.storefront .journey-heading h2,body.storefront .why-content h2,body.storefront .story-copy h2,body.storefront .reviews-heading h2,body.storefront .contact-copy h2{font-size:clamp(32px,9vw,42px)}
+ body.storefront .product-photo-luxury{height:auto;aspect-ratio:4/3}
+ body.storefront .product-info-luxury{padding:18px}
+ body.storefront .product-bottom{gap:10px;align-items:flex-start}
+ body.storefront .product-order-btn,body.storefront .product-details-btn{min-height:42px}
+ body.storefront .story-photo-wrap{min-height:250px}
+ body.storefront .story-photo{width:100%;height:100%;object-fit:cover}
+ body.storefront .story-actions{align-items:stretch;flex-direction:column}
+ body.storefront .story-actions .btn{width:100%;min-height:48px}
+ body.storefront .contact-card-v2 a.btn{width:100%;min-height:48px}
+ body.storefront .footer-v2{align-items:flex-start;flex-direction:column}
+ body.storefront .footer-v2 p{margin:0;font-size:10px}
+ body.storefront .order-modal-head{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ body.storefront .order-modal-head h3{order:3;width:100%}
+ body.storefront .order-modal-head>button{margin-left:auto}
+}
+@media(hover:none){
+ body.storefront .product-card-luxury:hover{transform:none;box-shadow:0 12px 34px rgba(26,24,19,.045)}
+ body.storefront .story-photo-wrap:hover .story-photo{transform:none}
+}
