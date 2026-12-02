@@ -169,6 +169,16 @@ function renderProductDetail(product){
  const productSchema=document.createElement("script");
  productSchema.id="productStructuredData";
  productSchema.type="application/ld+json";
+ // Use only real prices saved in the catalogue. Never invent an offer or stock status.
+ const listedPrices=[...String(product.price_text||"").matchAll(/(?:Rs\\.?|PKR)\\s*([\\d,]+(?:\\.\\d{1,2})?)|^\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*$/gim)]
+  .map(match=>Number(String(match[1]||match[2]).replace(/,/g,"")))
+  .filter(value=>Number.isFinite(value)&&value>0);
+ const uniquePrices=[...new Set(listedPrices)].sort((a,b)=>a-b);
+ const productOffers=uniquePrices.length===1
+  ? {"@type":"Offer","priceCurrency":"PKR","price":uniquePrices[0],"url":canonicalUrl}
+  : uniquePrices.length>1
+   ? {"@type":"AggregateOffer","priceCurrency":"PKR","lowPrice":uniquePrices[0],"highPrice":uniquePrices[uniquePrices.length-1],"offerCount":uniquePrices.length,"url":canonicalUrl}
+   : null;
  productSchema.textContent=JSON.stringify({
   "@context":"https://schema.org",
   "@type":"Product",
@@ -176,7 +186,8 @@ function renderProductDetail(product){
   "description":seoDescription,
   ...(product.image_url?{"image":[product.image_url]}:{}),
   "brand":{"@type":"Brand","name":String(product.name||"").split(/\\s+/)[0]},
-  "url":canonicalUrl
+  "url":canonicalUrl,
+  ...(productOffers?{"offers":productOffers}:{})
  });
  document.head.appendChild(productSchema);
  const previousBreadcrumbSchema=document.getElementById("productBreadcrumbStructuredData");
