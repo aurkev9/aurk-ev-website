@@ -2116,7 +2116,8 @@ body.storefront .why-content .why-intro,body.storefront .why-points p{color:#c5c
 body.storefront .why-points article{border-color:#3b3932}
 body.storefront .why-points article>span{color:#d1b478}
 body.storefront .aurk-story{background:#f2f0ea}
-body.storefront .story-photo-wrap{background:#171715}
+body.storefront .story-photo-wrap{background:#e9e3d7}
+body.storefront .story-photo{mix-blend-mode:normal;background:transparent}
 body.storefront .story-copy{padding:clamp(38px,6vw,84px)}
 body.storefront .reviews-v2{background:#fff;padding:100px 7%}
 body.storefront .review-form-card{border:1px solid #e7e1d6;border-radius:3px;box-shadow:none}
