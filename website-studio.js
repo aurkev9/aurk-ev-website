@@ -781,6 +781,18 @@ function activateStudioThemeTab(key){
  tabs.forEach(tab=>{const active=tab.dataset.themeTab===key;tab.classList.toggle("is-active",active);tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;});
  pages.forEach(page=>{const active=page.dataset.themePage===key;page.classList.toggle("is-active",active);page.hidden=!active;page.style.display=active?"block":"none";});
 }
+function activateStudioVisualTab(key){
+ const editor=$("studioVisualEditor");if(!editor)return;
+ const tabs=editor.querySelectorAll("[data-visual-tab]"),pages=editor.querySelectorAll("[data-visual-page]");
+ if(!Array.from(tabs).some(tab=>tab.dataset.visualTab===key))key=tabs[0]?.dataset.visualTab||"edit";
+ tabs.forEach(tab=>{const active=tab.dataset.visualTab===key;tab.classList.toggle("is-active",active);tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;});
+ pages.forEach(page=>{const active=page.dataset.visualPage===key;page.classList.toggle("is-active",active);page.hidden=!active;});
+}
+const studioVisualEditorPanel=$("studioVisualEditor");
+if(studioVisualEditorPanel){
+ studioVisualEditorPanel.addEventListener("click",event=>{const tab=event.target.closest("[data-visual-tab]");if(tab&&studioVisualEditorPanel.contains(tab))activateStudioVisualTab(tab.dataset.visualTab);});
+ activateStudioVisualTab(studioVisualEditorPanel.querySelector("[data-visual-tab].is-active")?.dataset.visualTab||"edit");
+}
 const studioThemePanel=$("studioThemePanel");
 if(studioThemePanel){
  studioThemePanel.addEventListener("click",event=>{const tab=event.target.closest("[data-theme-tab]");if(tab&&studioThemePanel.contains(tab))activateStudioThemeTab(tab.dataset.themeTab);});
