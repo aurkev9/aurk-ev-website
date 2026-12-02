@@ -226,8 +226,19 @@
   header.querySelector("p").textContent="Open one tool at a time to keep your work organised.";
   back.hidden=true;root.scrollIntoView({behavior:"smooth",block:"start"});
  }
+ function ensureVisualEditorPublishBar(){
+  const editor=document.getElementById("studioVisualEditor");if(!editor||editor.querySelector(".studio-editor-publish-bar"))return;
+  const save=document.getElementById("studioSaveDraft"),publish=document.getElementById("studioPublish");if(!save||!publish)return;
+  const bar=document.createElement("div");bar.className="studio-editor-publish-bar";
+  const copy=document.createElement("div");copy.innerHTML="<strong>Save and publish your website</strong><small>Save a private draft first, or publish your approved changes to the live website.</small>";
+  const actions=document.createElement("div");actions.className="studio-editor-publish-actions";
+  save.classList.add("studio-editor-save-button");publish.classList.add("studio-editor-publish-button");
+  actions.append(save,publish);bar.append(copy,actions);
+  editor.insertBefore(bar,editor.firstElementChild);
+ }
  function showPage(id){
   const page=pages.find(p=>p[0]===id);if(!page)return;
+  if(id==="studioVisualEditor")ensureVisualEditorPublishBar();
   root.classList.add("studio-page-mode");
   root.querySelectorAll("[data-studio-active]").forEach(el=>el.removeAttribute("data-studio-active"));
   const panel=document.getElementById(id);if(!panel)return;
