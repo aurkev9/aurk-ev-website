@@ -296,6 +296,53 @@
  document.getElementById("studioPageSelect")?.addEventListener("change",refreshDashboard);
  refreshDashboard();
 
+ // Wire the Publishing Centre controls to the existing Studio tools.
+ const publishChecks=document.getElementById("studioPublishChecks");
+ const checkSummary=document.getElementById("studioCheckSummary");
+ const publishActivity=document.getElementById("studioPublishActivity");
+ const publishState=document.getElementById("studioPublishState");
+ function runStudioPublishChecklist(){
+  const preview=document.getElementById("studioPreviewFrame");
+  const doc=preview?.contentDocument;
+  if(!doc||!doc.body){
+   if(publishChecks)publishChecks.textContent="Open the Visual Editor and wait for the preview to load, then run the checklist again.";
+   if(checkSummary)checkSummary.textContent="Preview not ready";
+   return false;
+  }
+  const images=[...doc.images];
+  const brokenImages=images.filter(img=>img.complete&&img.naturalWidth===0);
+  const emptyLinks=[...doc.querySelectorAll("a")].filter(link=>!link.getAttribute("href")||link.getAttribute("href").trim()==="#"||link.getAttribute("href").trim()==="");
+  const root=doc.documentElement,body=doc.body;
+  const width=Math.max(root.scrollWidth,body.scrollWidth)-Math.max(root.clientWidth,body.clientWidth);
+  const checks=[
+   {ok:images.length===0||brokenImages.length===0,label:brokenImages.length?brokenImages.length+" broken image(s) found":images.length+" image(s) checked"},
+   {ok:emptyLinks.length===0,label:emptyLinks.length?emptyLinks.length+" link(s) need a destination":"All links have destinations"},
+   {ok:width<=2,label:width>2?"Possible horizontal overflow on the current preview":"No obvious horizontal overflow"}
+  ];
+  if(publishChecks){
+   publishChecks.replaceChildren();
+   checks.forEach(check=>{const row=document.createElement("p");row.className=check.ok?"studio-check-pass":"studio-check-warning";row.textContent=(check.ok?"✓ ":"! ")+check.label;publishChecks.append(row);});
+  }
+  const passed=checks.filter(check=>check.ok).length;
+  if(checkSummary)checkSummary.textContent=passed+"/"+checks.length+" checks passed";
+  if(publishState)publishState.textContent=passed===checks.length?"Checks complete — review before publishing":"Review recommended";
+  if(publishActivity)publishActivity.textContent="Last checked "+new Date().toLocaleString()+" · "+passed+" of "+checks.length+" checks passed.";
+  return passed===checks.length;
+ }
+ dashboard.querySelectorAll("[data-publish-action]").forEach(button=>button.addEventListener("click",()=>{
+  const action=button.dataset.publishAction;
+  if(action==="live"){window.open("https://aurk-ev-website.vercel.app/","_blank","noopener");return;}
+  if(action==="draft"){showPage("studioVisualEditor");return;}
+  if(action==="check"){showPage("studioVisualEditor");runStudioPublishChecklist();return;}
+  if(action==="devices"){showPage("studioVisualEditor");document.querySelector('.studio-device[data-device="desktop"]')?.click();document.querySelector('.studio-device[data-device="tablet"]')?.click();document.querySelector('.studio-device[data-device="mobile"]')?.click();return;}
+  if(action==="history"){showPage("studioVersionHistory");return;}
+  if(action==="publish"){
+   const passed=runStudioPublishChecklist();
+   if(!passed){if(publishActivity)publishActivity.textContent="Please review the checklist warnings before publishing.";return;}
+   document.getElementById("studioPublish")?.click();
+  }
+ }));
+
  const pageSelect=document.getElementById("studioPageSelect");if(pageSelect&&window.MutationObserver){new MutationObserver(refreshDashboard).observe(pageSelect,{childList:true,subtree:true});}
  const links=[...nav.querySelectorAll("a")];
  links.forEach(a=>{const target=a.dataset.studioCanvasOpen!==undefined?"aurkDesignStudio":(a.getAttribute("href")||"").replace("#","");a.dataset.studioPage=target;a.removeAttribute("data-studio-canvas-open");});
