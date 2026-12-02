@@ -2633,3 +2633,25 @@ body.storefront .aurk-back-top span{font-size:17px}
   body.storefront .aurk-footer-made{grid-column:1/-1;grid-row:2}
   body.storefront .aurk-back-top{grid-column:2;grid-row:1}
 }
+
+
+/* Homepage hero: lift the scooter photo so its details are clear */
+body.storefront .hero-image-frame{background:#174a28!important}
+body.storefront .hero-image-frame:before{
+  background:linear-gradient(90deg,rgba(9,43,22,.86) 0%,rgba(9,43,22,.48) 25%,rgba(9,43,22,.08) 58%,transparent 78%)!important;
+}
+body.storefront .hero-image-frame:after{display:none!important}
+body.storefront .hero-image-frame img{
+  opacity:1!important;
+  filter:brightness(1.38) saturate(1.12) contrast(1.04)!important;
+  mix-blend-mode:normal!important;
+}
+@media(max-width:700px){
+  body.storefront .hero-image-frame:before{
+    background:linear-gradient(0deg,rgba(9,43,22,.94) 0%,rgba(9,43,22,.58) 28%,rgba(9,43,22,.12) 62%,transparent 100%)!important;
+  }
+  body.storefront .hero-image-frame img{
+    opacity:1!important;
+    filter:brightness(1.42) saturate(1.12) contrast(1.04)!important;
+  }
+}
