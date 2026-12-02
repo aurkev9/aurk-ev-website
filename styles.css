@@ -2352,155 +2352,6 @@ body.storefront a:focus-visible,body.storefront button:focus-visible,body.storef
 }
 
 
-/* AUR-K EV — complete Electric Green storefront theme */
-body.storefront{
-  --aurk-green-950:#092b16;
-  --aurk-green-900:#104321;
-  --aurk-green-800:#176b32;
-  --aurk-green-700:#168a3b;
-  --aurk-green-500:#39d353;
-  --aurk-green-300:#9beaab;
-  --aurk-green-100:#e7f6e9;
-  --aurk-green-50:#f4fbf5;
-  --aurk-grey-900:#26312a;
-  --aurk-grey-700:#65736a;
-  --aurk-grey-300:#d4e2d7;
-  --aurk-grey-100:#edf3ee;
-  background:var(--aurk-green-50);
-  color:var(--aurk-grey-900);
-}
-body.storefront .premium-topbar,
-body.storefront .footer-v2,
-body.storefront .why-v2{
-  background:var(--aurk-green-950)!important;
-  color:#effbf1!important;
-}
-body.storefront .site-header{
-  background:#f4fbf5!important;
-  border-bottom:1px solid #d5e8d9!important;
-}
-body.storefront .site-header nav a,
-body.storefront .cart-button{color:var(--aurk-green-900)!important}
-body.storefront .cart-button{background:#e4f6e8!important;border-color:var(--aurk-green-500)!important}
-body.storefront .hero-v2{
-  background:linear-gradient(112deg,#092b16 0%,#104321 58%,#176b32 100%)!important;
-  color:#f5fff6!important;
-}
-body.storefront .hero-v2:after{
-  background:radial-gradient(ellipse at 78% 48%,rgba(57,211,83,.28),transparent 48%)!important;
-}
-body.storefront .hero-v2 h1,
-body.storefront .hero-v2 .hero-lead,
-body.storefront .hero-v2 .hero-proof span{color:#f3fff5!important}
-body.storefront .hero-v2 .hero-index,
-body.storefront .hero-v2 .hero-stamp strong{color:#9beaab!important}
-body.storefront .btn-gold,
-body.storefront .product-order-btn,
-body.storefront .contact-card-v2 .btn{
-  background:var(--aurk-green-500)!important;
-  border-color:var(--aurk-green-500)!important;
-  color:#092b16!important;
-}
-body.storefront .btn-gold:hover,
-body.storefront .product-order-btn:hover{background:#69e77c!important}
-body.storefront .marquee-band{
-  background:var(--aurk-green-500)!important;
-  color:#092b16!important;
-}
-body.storefront .trust-strip-v2,
-body.storefront .customer-journey,
-body.storefront .collection-v2,
-body.storefront .competitor-compare,
-body.storefront .reviews-v2,
-body.storefront .aurk-story,
-body.storefront .contact-v2{
-  background:var(--aurk-green-50)!important;
-  color:var(--aurk-grey-900)!important;
-}
-body.storefront .trust-strip-v2 article,
-body.storefront .journey-step,
-body.storefront .product-card-luxury,
-body.storefront .review-form-card,
-body.storefront .compare-picker{
-  background:#fff!important;
-  border-color:var(--aurk-grey-300)!important;
-}
-body.storefront .journey-icon{
-  background:var(--aurk-green-100)!important;
-  border-color:#c4e9cb!important;
-  color:var(--aurk-green-800)!important;
-}
-body.storefront .journey-number,
-body.storefront .trust-icon,
-body.storefront .journey-step a,
-body.storefront .journey-footer a,
-body.storefront .section-eyebrow,
-body.storefront .story-values strong,
-body.storefront .contact-copy a{color:var(--aurk-green-800)!important}
-body.storefront .filter{
-  background:#fff!important;
-  border-color:var(--aurk-grey-300)!important;
-  color:var(--aurk-grey-900)!important;
-}
-body.storefront .filter.active{
-  background:var(--aurk-green-900)!important;
-  border-color:var(--aurk-green-500)!important;
-  color:#b9f7c3!important;
-}
-body.storefront .product-details-btn{
-  background:#e7f6e9!important;
-  border-color:#9bd9a7!important;
-  color:var(--aurk-green-900)!important;
-}
-body.storefront .product-card-luxury:hover{border-color:#8bd49a!important}
-body.storefront .why-v2{
-  background:linear-gradient(125deg,#092b16,#104321 68%,#176b32)!important;
-}
-body.storefront .why-v2 h2,
-body.storefront .why-v2 p,
-body.storefront .why-v2 .why-points{color:#effbf1!important}
-body.storefront .why-v2 .why-points article>span{color:#9beaab!important}
-body.storefront .aurk-story{background:#eaf6ec!important}
-body.storefront .story-photo-wrap{background:#d9ecdd!important}
-body.storefront .story-values>div{border-color:#c6dfcb!important}
-body.storefront .reviews-v2{background:#f4fbf5!important}
-body.storefront .review-form-card{background:#fff!important}
-body.storefront .contact-v2{background:#e7f6e9!important}
-body.storefront .contact-card-v2{
-  background:linear-gradient(135deg,#0c351b,#176b32)!important;
-  border-color:#39d353!important;
-  color:#f1fff3!important;
-}
-body.storefront .contact-card-v2 *{color:inherit}
-body.storefront .contact-card-v2 .btn{color:#092b16!important}
-body.storefront .footer-v2{border-top:1px solid #285b35!important}
-body.storefront .footer-v2 a{color:#9beaab!important}
-body.storefront .floating-whatsapp{
-  background:#39d353!important;
-  color:#092b16!important;
-  border:1px solid #9beaab!important;
-}
-body.storefront input,
-body.storefront select,
-body.storefront textarea{
-  border-color:#c8ddcd!important;
-  background:#fff!important;
-  color:#26312a!important;
-}
-body.storefront input:focus,
-body.storefront select:focus,
-body.storefront textarea:focus{border-color:#39d353!important;box-shadow:0 0 0 3px rgba(57,211,83,.16)!important}
-body.storefront .cart-drawer,
-body.storefront .order-modal-card,
-body.storefront .product-modal-card{
-  background:#f7fcf8!important;
-  border-color:#c8e4ce!important;
-}
-body.storefront .site-header nav.show{background:#f4fbf5!important;border-color:#d5e8d9!important}
-body.storefront a:focus-visible,
-body.storefront button:focus-visible{outline-color:#39d353!important}
-
-
 /* AUR-K EV — modern responsive footer */
 body.storefront .aurk-footer{
   display:block!important;
@@ -2635,42 +2486,33 @@ body.storefront .aurk-back-top span{font-size:17px}
 }
 
 
-/* Homepage hero: lift the scooter photo so its details are clear */
-body.storefront .hero-image-frame{background:#174a28!important}
-body.storefront .hero-image-frame:before{
-  background:linear-gradient(90deg,rgba(9,43,22,.86) 0%,rgba(9,43,22,.48) 25%,rgba(9,43,22,.08) 58%,transparent 78%)!important;
+
+/* Restore the original black-and-gold showroom palette */
+body.storefront .aurk-footer{
+  background:linear-gradient(135deg,#101010 0%,#171717 55%,#24211b 100%)!important;
+  color:#eee!important;
+  border-top:1px solid rgba(201,164,92,.28)!important;
 }
-body.storefront .hero-image-frame:after{display:none!important}
+body.storefront .aurk-footer-tagline,
+body.storefront .aurk-footer-cta,
+body.storefront .aurk-footer-column a:hover,
+body.storefront .aurk-footer-contact a[href^="tel:"],
+body.storefront .aurk-back-top{color:#c9a45c!important}
+body.storefront .aurk-footer-cta{border-color:rgba(201,164,92,.55);background:rgba(201,164,92,.10)}
+body.storefront .aurk-footer-column h3{color:#fff!important}
+body.storefront .aurk-footer-column a,
+body.storefront .aurk-footer-column p,
+body.storefront .aurk-footer-about{color:#c5c1b8!important}
+body.storefront .aurk-footer-bottom{border-color:rgba(201,164,92,.18)}
+body.storefront .aurk-footer-bottom p,
+body.storefront .aurk-footer-made{color:#aaa!important}
+
+/* Show the uploaded homepage scooter photo in its natural, untinted appearance */
+body.storefront .hero-image-frame{background:transparent!important}
+body.storefront .hero-image-frame:before,
+body.storefront .hero-image-frame:after{display:none!important;content:none!important}
 body.storefront .hero-image-frame img{
   opacity:1!important;
-  filter:brightness(1.38) saturate(1.12) contrast(1.04)!important;
+  filter:none!important;
   mix-blend-mode:normal!important;
-}
-@media(max-width:700px){
-  body.storefront .hero-image-frame:before{
-    background:linear-gradient(0deg,rgba(9,43,22,.94) 0%,rgba(9,43,22,.58) 28%,rgba(9,43,22,.12) 62%,transparent 100%)!important;
-  }
-  body.storefront .hero-image-frame img{
-    opacity:1!important;
-    filter:brightness(1.42) saturate(1.12) contrast(1.04)!important;
-  }
-}
-
-
-/* Stronger homepage photo lift: keep text contrast on the left, brighten scooter on the right */
-body.storefront .hero-image-frame:before{
-  background:linear-gradient(90deg,rgba(9,43,22,.72) 0%,rgba(9,43,22,.34) 20%,rgba(9,43,22,.04) 48%,transparent 68%)!important;
-}
-body.storefront .hero-image-frame:after{display:none!important;opacity:0!important}
-body.storefront .hero-image-frame img{
-  opacity:1!important;
-  filter:brightness(1.78) saturate(1.18) contrast(1.06)!important;
-}
-@media(max-width:700px){
-  body.storefront .hero-image-frame:before{
-    background:linear-gradient(0deg,rgba(9,43,22,.82) 0%,rgba(9,43,22,.30) 22%,rgba(9,43,22,.04) 48%,transparent 66%)!important;
-  }
-  body.storefront .hero-image-frame img{
-    filter:brightness(1.82) saturate(1.18) contrast(1.06)!important;
-  }
 }
