@@ -2637,3 +2637,20 @@ body.admin-body .admin-view textarea:focus{outline-offset:1px}
  .admin-main-nav .sidebar-bottom{align-self:flex-start}
  .admin-topbar .mobile-menu{display:none}
 }
+
+/* Admin workspace: remove the artificial full-screen blank area below each tab */
+body.admin-body .admin-content{
+  min-height:0!important;
+  height:auto!important;
+}
+body.admin-body .admin-workspace{
+  min-height:0!important;
+  height:auto!important;
+}
+body.admin-body .admin-view:not([hidden]){
+  min-height:0!important;
+  height:auto!important;
+}
+body.admin-body #section-website-studio.studio-page-mode{
+  min-height:0!important;
+}
