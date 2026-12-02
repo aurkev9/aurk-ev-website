@@ -1717,7 +1717,7 @@ body.admin-body .admin-workspace,
 body.admin-body .admin-content,
 body.admin-body #section-website-studio {
   height: auto !important;
-  min-height: 100vh;
+  min-height: 0 !important;
   overflow: visible !important;
 }
 body.admin-body #section-website-studio.studio-page-mode {
