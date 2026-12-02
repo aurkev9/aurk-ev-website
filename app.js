@@ -170,7 +170,7 @@ function renderProductDetail(product){
  productSchema.id="productStructuredData";
  productSchema.type="application/ld+json";
  // Use only real prices saved in the catalogue. Never invent an offer or stock status.
- const listedPrices=[...String(product.price_text||"").matchAll(/(?:Rs\\.?|PKR)\\s*([\\d,]+(?:\\.\\d{1,2})?)|^\\s*([\\d,]+(?:\\.\\d{1,2})?)\\s*$/gim)]
+ const listedPrices=[...String(product.price_text||"").matchAll(/(?:Rs\.?|PKR)\s*([\d,]+(?:\.\d{1,2})?)|^\s*([\d,]+(?:\.\d{1,2})?)\s*$/gim)]
   .map(match=>Number(String(match[1]||match[2]).replace(/,/g,"")))
   .filter(value=>Number.isFinite(value)&&value>0);
  const uniquePrices=[...new Set(listedPrices)].sort((a,b)=>a-b);
