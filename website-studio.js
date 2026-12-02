@@ -151,7 +151,7 @@ function applyStudioEffects(doc,theme={}){
  if(effects[effect])rules.push(effects[effect]);
  if(darkness>0)rules.push(`body.storefront .hero-image-frame img,body.storefront .why-image img,body.storefront .story-photo{filter:brightness(${(1-darkness/100).toFixed(2)})!important}`);
  if(animationCss[animation])rules.push(`body.storefront [data-aurk-animate="true"]{opacity:0}body.storefront [data-aurk-animate="true"].aurk-animate-visible{animation:aurkStudioEntrance .75s cubic-bezier(.2,.7,.2,1) both}@keyframes aurkStudioEntrance{${animationCss[animation]}}@media(prefers-reduced-motion:reduce){body.storefront [data-aurk-animate="true"]{opacity:1!important;animation:none!important}}`);
- style.textContent=rules.join("\\n");
+ style.textContent=rules.join("\n");
  const sections=[...doc.querySelectorAll("body.storefront main > section,body.storefront main > .why-v2")];
  sections.forEach(section=>{section.removeAttribute("data-aurk-animate");section.classList.remove("aurk-animate-visible");});
  if(animationCss[animation]){
