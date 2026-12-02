@@ -789,7 +789,7 @@ document.querySelector('[data-view="website-studio"]')?.addEventListener("click"
 let studioPages=[],activeStudioPage=null,pageDraft={sections:[]},selectedBlockId=null,pageBuilderInitialized=false,homepageVisualDraft=null,studioProducts=[],activeVisualTarget={type:"home",id:"homepage"};
 const blockDefaults={
  hero:{type:"hero",eyebrow:"WELCOME TO AUR-K EV",heading:"A better way to ride.",body:"Discover a more refined way to move with AUR-K EV.",image_url:"",button_text:"Explore scooters",button_url:"/#collection"},
- text:{type:"text",heading:"A story worth sharing",body:"Write your page content here. Share your story, services or important information."},
+ text:{type:"text",heading:"Driving Faisalabad Towards an Electric Future",body:"At AUR-K Electric Bikes, we believe every journey can be smarter, cleaner and more affordable. Explore carefully selected electric bikes and scooters, get honest guidance from our team, and enjoy support before and after your purchase. We are here to make your move to electric simple and confident."},
  image:{type:"image",heading:"Designed for your journey",body:"Add supporting details alongside a product or lifestyle image.",image_url:"",image_alt:""},
  video:{type:"video",heading:"See it in action",body:"Show customers a product video or brand film.",video_url:""},
  cta:{type:"cta",heading:"Ready for your next ride?",body:"Speak with our showroom team for friendly guidance.",button_text:"Contact AUR-K EV",button_url:"https://wa.me/923239661747"},
