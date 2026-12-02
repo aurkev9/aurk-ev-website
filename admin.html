@@ -90,7 +90,7 @@
  </section>
  <div class="studio-field-grid"><label>Background size<select id="studioBackgroundSize"><option value="">Original</option><option value="cover">Cover</option><option value="contain">Contain</option><option value="100% 100%">Stretch</option></select></label><label>Background position<select id="studioBackgroundPosition"><option value="">Original</option><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select></label></div>
  <div class="studio-field-grid"><label>Image fit<select id="studioObjectFit"><option value="">Original</option><option value="cover">Cover</option><option value="contain">Contain</option><option value="fill">Fill</option><option value="none">None</option></select></label><label>Image alt text<input id="studioImageAlt" type="text" maxlength="180" placeholder="Describe this image"></label></div>
-</div></div><label class="studio-check"><input id="studioHidden" type="checkbox"/> Hide this element on the live website</label></div><div class="studio-theme-panel" id="studioThemePanel"><strong>Brand Theme Studio</strong><div class="studio-theme-tabs" role="tablist" aria-label="Brand theme sections">
+</div></div><label class="studio-check"><input id="studioHidden" type="checkbox"/> Hide this element on the live website</label></div><div class="studio-theme-panel" id="studioThemePanel"><div class="studio-theme-office-head"><div><small>WEBSITE DESIGN</small><strong>Brand Theme Studio</strong><span>Choose a tab, use its ribbon tools, and preview your changes separately.</span></div><span class="studio-theme-office-mark">AUR-K EV · DESIGN</span></div><div class="studio-theme-tabs" role="tablist" aria-label="Brand theme sections">
  <button type="button" class="studio-theme-tab is-active" role="tab" aria-selected="true" data-theme-tab="preview">Live Preview</button><button type="button" class="studio-theme-tab" role="tab" aria-selected="false" data-theme-tab="themes">Themes</button><button type="button" class="studio-theme-tab" role="tab" aria-selected="false" data-theme-tab="colors">Brand Colours</button><button type="button" class="studio-theme-tab" role="tab" aria-selected="false" data-theme-tab="gradient">Gradients</button><button type="button" class="studio-theme-tab" role="tab" aria-selected="false" data-theme-tab="patterns">Patterns</button><button type="button" class="studio-theme-tab" role="tab" aria-selected="false" data-theme-tab="effects">Effects &amp; Motion</button><button type="button" class="studio-theme-tab" role="tab" aria-selected="false" data-theme-tab="sections">Section Styling</button>
  </div><style>
  #studioThemePanel .studio-theme-tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:8;padding:12px 0;margin:8px 0 18px;background:var(--admin-card,#fff);border-bottom:1px solid #ddd}
@@ -98,7 +98,44 @@
  #studioThemePanel .studio-theme-tab.is-active{background:#171717;color:#d8bd8b;border-color:#171717;box-shadow:0 3px 12px #0002}
  #studioThemePanel .studio-theme-page[hidden],#studioThemePanel .studio-theme-page:not(.is-active){display:none!important}
  #studioThemePanel .studio-theme-page.is-active{display:block!important;padding:4px 0 16px;min-height:180px}
- @media(max-width:700px){#studioThemePanel .studio-theme-tabs{overflow-x:auto;flex-wrap:nowrap}#studioThemePanel .studio-theme-tab{font-size:12px;padding:9px 11px}}
+
+ #studioThemePanel{background:#fff;border:1px solid #d7dce3;border-radius:10px;overflow:hidden;color:#242832;box-shadow:0 2px 10px #1822300b}
+ #studioThemePanel .studio-theme-office-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 22px 13px;background:#fff;border-bottom:1px solid #e5e8ed}
+ #studioThemePanel .studio-theme-office-head>div{display:flex;flex-direction:column;gap:3px}
+ #studioThemePanel .studio-theme-office-head small{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#687386}
+ #studioThemePanel .studio-theme-office-head strong{font-size:21px;color:#202633}
+ #studioThemePanel .studio-theme-office-head span{font-size:12px;color:#687386}
+ #studioThemePanel .studio-theme-office-head .studio-theme-office-mark{font-size:11px;letter-spacing:1px;font-weight:800;color:#8b6b34;white-space:nowrap}
+ #studioThemePanel .studio-theme-tabs{display:flex;align-items:stretch;gap:2px;flex-wrap:nowrap;overflow-x:auto;position:relative;top:auto;z-index:2;padding:0 14px;margin:0;background:#f1f3f6;border-bottom:1px solid #cfd5de}
+ #studioThemePanel .studio-theme-tab{position:relative;flex:0 0 auto;border:0;border-radius:0;background:transparent;color:#394252;padding:13px 17px 12px;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap;box-shadow:none}
+ #studioThemePanel .studio-theme-tab:hover{background:#e5e9ef}
+ #studioThemePanel .studio-theme-tab.is-active{background:#fff;color:#1f2937;border:1px solid #cfd5de;border-bottom:1px solid #fff;margin-top:4px;padding-top:9px}
+ #studioThemePanel .studio-theme-tab.is-active:after{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:#c49a50}
+ #studioThemePanel .studio-theme-page[hidden],#studioThemePanel .studio-theme-page:not(.is-active){display:none!important}
+ #studioThemePanel .studio-theme-page{box-sizing:border-box;background:#f7f8fa;border-bottom:1px solid #e0e4ea;padding:16px 20px;min-height:140px}
+ #studioThemePanel .studio-theme-page.is-active{display:block!important}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]){min-height:170px}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"])>p{margin:0 0 13px;color:#667085;font-size:12px}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) .studio-field-grid,
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) .studio-theme-presets,
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) .studio-gradient-tools,
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) .studio-theme-shape-tools,
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) .studio-visual-effects,
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) .studio-section-effects{background:#fff;border:1px solid #e0e4ea;border-radius:7px;padding:14px;box-shadow:0 1px 2px #1b27330a}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) label{display:inline-flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:160px;margin:3px 12px 7px 0;padding:8px 10px;background:#f8f9fb;border:1px solid #e6e9ee;border-radius:6px;color:#344054;font-size:12px;font-weight:650}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) label input:not([type="checkbox"]):not([type="range"]):not([type="color"]),
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) label select{width:100%;max-width:260px;min-height:34px;border:1px solid #cfd5de;border-radius:5px;background:#fff;padding:6px 8px;color:#252b36}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) label input[type="color"]{width:58px;height:38px;border:1px solid #cfd5de;border-radius:5px;background:#fff;padding:3px}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) label input[type="range"]{width:190px}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) .studio-field-grid{display:flex;flex-wrap:wrap;gap:8px}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) button{border-radius:5px}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) strong{color:#273244}
+ #studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) small{color:#667085}
+ #studioThemePanel .studio-theme-page[data-theme-page="preview"]{background:#f4f6f9;padding:16px}
+ #studioThemePanel .studio-theme-preview{background:#fff!important;border:1px solid #d5dbe4!important;border-radius:8px!important;padding:12px!important}
+ #studioThemePanel .studio-theme-preview iframe{background:#fff}
+ #studioThemePanel #studioApplyTheme{margin:14px 20px 18px;border-radius:5px}
+ @media(max-width:700px){#studioThemePanel .studio-theme-office-head{padding:13px 14px}#studioThemePanel .studio-theme-office-head .studio-theme-office-mark{display:none}#studioThemePanel .studio-theme-tabs{padding:0 6px}#studioThemePanel .studio-theme-tab{font-size:12px;padding:11px 12px}#studioThemePanel .studio-theme-page{padding:12px}#studioThemePanel .studio-theme-page:not([data-theme-page="preview"]) label{min-width:130px;margin-right:4px}}
  </style><div class="studio-theme-page" id="studioThemePage-preview" data-theme-page="preview"><div class="studio-theme-preview" style="margin:0 0 22px;padding:16px;background:#f4f1eb;border:1px solid #d8d0c2;border-radius:14px">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px"><div><strong style="display:block;font-size:16px">Live website preview</strong><small style="color:#6c675e">This tab is only for viewing your website preview. Use the other tabs to edit individual theme settings.</small></div><button class="outline-btn" id="studioThemePreviewRefresh" type="button">↻ Refresh preview</button></div>
  <div style="height:620px;overflow:auto;background:#fff;border:1px solid #d6d0c6;border-radius:10px"><iframe id="studioThemePreviewFrame" title="AUR-K EV brand theme live preview" src="index.html?page=home&amp;studioPreview=1" style="display:block;width:100%;height:100%;min-height:620px;border:0;background:#fff"></iframe></div>
