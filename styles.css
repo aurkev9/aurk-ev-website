@@ -2516,3 +2516,11 @@ body.storefront .hero-image-frame img{
   filter:none!important;
   mix-blend-mode:normal!important;
 }
+
+/* Website Studio — theme preset picker */
+.studio-theme-presets{margin:18px 0 20px;padding:16px;border:1px solid #e8e2d7;border-radius:10px;background:#faf9f6}
+.studio-theme-presets>label{display:flex;flex-direction:column;gap:9px;font-size:12px;font-weight:800;color:#403a31}
+.studio-theme-presets select{width:100%;min-height:43px;padding:0 12px;border:1px solid #d8d1c4;border-radius:6px;background:#fff;color:#211f1a;font:600 13px Arial,sans-serif}
+.studio-theme-swatches{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 10px}
+.studio-theme-swatches span{width:25px;height:25px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #d8d1c4}
+.studio-theme-presets>small{display:block;color:#777;font-size:11px;line-height:1.6}
