@@ -334,7 +334,7 @@
   if(action==="live"){window.open("https://aurk-ev-website.vercel.app/","_blank","noopener");return;}
   if(action==="draft"){showPage("studioVisualEditor");return;}
   if(action==="check"){showPage("studioVisualEditor");runStudioPublishChecklist();return;}
-  if(action==="devices"){showPage("studioVisualEditor");document.querySelector('.studio-device[data-device="desktop"]')?.click();document.querySelector('.studio-device[data-device="tablet"]')?.click();document.querySelector('.studio-device[data-device="mobile"]')?.click();return;}
+  if(action==="devices"){showPage("studioVisualEditor");document.querySelector('.studio-device[data-device="desktop"]')?.click();return;}
   if(action==="history"){showPage("studioVersionHistory");return;}
   if(action==="publish"){
    const passed=runStudioPublishChecklist();
