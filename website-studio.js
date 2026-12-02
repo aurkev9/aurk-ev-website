@@ -774,11 +774,18 @@ function chooseStudioPreset(id){
 $("studioThemePreset")?.addEventListener("change",event=>chooseStudioPreset(event.target.value));
 $("studioThemePreviewFrame")?.addEventListener("load",()=>{applyThemeToPreview();});
 $("studioThemePreviewRefresh")?.addEventListener("click",()=>{const preview=$("studioThemePreviewFrame");if(preview){preview.src="index.html?page=home&studioPreview=1&refresh="+Date.now();}});
-document.querySelectorAll("#studioThemePanel [data-theme-tab]").forEach(button=>button.addEventListener("click",()=>{
- const key=button.dataset.themeTab;
- document.querySelectorAll("#studioThemePanel [data-theme-tab]").forEach(tab=>{const active=tab===button;tab.classList.toggle("is-active",active);tab.setAttribute("aria-selected",String(active));});
- document.querySelectorAll("#studioThemePanel [data-theme-page]").forEach(page=>{page.hidden=page.dataset.themePage!==key;});
-}));
+function activateStudioThemeTab(key){
+ const panel=$("studioThemePanel");if(!panel)return;
+ const tabs=panel.querySelectorAll("[data-theme-tab]"),pages=panel.querySelectorAll("[data-theme-page]");
+ if(!Array.from(tabs).some(tab=>tab.dataset.themeTab===key))key="preview";
+ tabs.forEach(tab=>{const active=tab.dataset.themeTab===key;tab.classList.toggle("is-active",active);tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1;});
+ pages.forEach(page=>{const active=page.dataset.themePage===key;page.classList.toggle("is-active",active);page.hidden=!active;page.style.display=active?"block":"none";});
+}
+const studioThemePanel=$("studioThemePanel");
+if(studioThemePanel){
+ studioThemePanel.addEventListener("click",event=>{const tab=event.target.closest("[data-theme-tab]");if(tab&&studioThemePanel.contains(tab))activateStudioThemeTab(tab.dataset.themeTab);});
+ activateStudioThemeTab(studioThemePanel.querySelector("[data-theme-tab].is-active")?.dataset.themeTab||"preview");
+}
 
 
 $("studioApplyTheme")?.addEventListener("click",()=>{draft.theme={...draft.theme,...readStudioTheme()};applyThemeToPreview();applyStudioPreset(frame.contentDocument,draft.theme);setStatus("Brand colours, gradient and shape pattern applied to preview. Save draft to keep them.");});
