@@ -2580,3 +2580,122 @@ body.storefront .why-points p{font-size:10px;line-height:1.7;color:#c2beb5;margi
 .studio-visual-effects>label input[type=range]{width:100%;accent-color:#b99754}
 .studio-visual-effects>small{font-size:9px;line-height:1.6;color:#81796d}
 .studio-visual-effects select{width:100%;min-width:0}
+
+
+/* AUR-K ADMIN — unified Microsoft Office-inspired workspace */
+body.admin-body{
+  --office-canvas:#f3f5f8;
+  --office-ribbon:#ffffff;
+  --office-line:#d9dee7;
+  --office-ink:#202938;
+  --office-muted:#667085;
+  --office-accent:#c9a45c;
+  background:var(--office-canvas)!important;
+  color:var(--office-ink);
+}
+body.admin-body .admin-app{background:var(--office-canvas)!important;grid-template-columns:248px minmax(0,1fr)}
+body.admin-body .admin-sidebar{
+  background:#eef1f5!important;color:#263244!important;border-right:1px solid #d8dee8;
+  padding:20px 13px!important;gap:20px!important;box-shadow:inset -1px 0 #fff;
+}
+body.admin-body .admin-brand{padding:4px 9px 16px;border-bottom:1px solid #d8dee8}
+body.admin-body .admin-brand strong{color:#202938;font-size:14px}
+body.admin-body .admin-brand small{color:#758094}
+body.admin-body .admin-sidebar .brand-mark{border-radius:7px;box-shadow:0 1px 2px #17203322}
+body.admin-body .sidebar-label{color:#7b8493;padding:0 11px;font-size:9px;letter-spacing:1.3px}
+body.admin-body .admin-nav{gap:3px}
+body.admin-body .nav-item{
+  min-height:40px;padding:9px 11px!important;border:1px solid transparent!important;border-radius:5px!important;
+  color:#344054!important;background:transparent!important;box-shadow:none!important;font-size:12px!important;
+}
+body.admin-body .nav-item span{color:#7c8798!important;font-size:16px}
+body.admin-body .nav-item:hover{background:#e2e7ef!important;border-color:#d7dee8!important;color:#182230!important}
+body.admin-body .nav-item.active{
+  background:#fff!important;color:#1d2939!important;border-color:#cbd4e1!important;
+  box-shadow:inset 3px 0 #c49a50,0 1px 2px #1018280d!important;font-weight:750;
+}
+body.admin-body .nav-item.active span{color:#9b783e!important}
+body.admin-body .sidebar-bottom{border-top:1px solid #d8dee8!important}
+body.admin-body .sidebar-bottom a{color:#8a672d!important}
+body.admin-body .sidebar-bottom small{color:#7b8493!important}
+body.admin-body .admin-topbar{
+  min-height:76px;height:auto;background:#fff!important;border-bottom:1px solid var(--office-line)!important;
+  box-shadow:0 1px 2px #10182808;padding:12px clamp(18px,3vw,38px)!important;
+}
+body.admin-body .admin-topbar .eyebrow{color:#8a6a35!important}
+body.admin-body .admin-topbar h1{color:#202938!important;font-size:21px!important;font-weight:650;letter-spacing:-.35px}
+body.admin-body .admin-content{max-width:none!important;padding:24px clamp(16px,2.5vw,34px) 56px!important}
+body.admin-body .admin-view{min-width:0}
+body.admin-body .section-intro{
+  padding:0 0 16px;margin:0 0 19px;border-bottom:1px solid #dce1e8;
+  align-items:center;
+}
+body.admin-body .section-intro h2{color:#202938!important;font-size:23px!important;font-weight:650}
+body.admin-body .section-intro p:last-child{color:#667085!important}
+body.admin-body .admin-card,
+body.admin-body .overview-quick-actions,
+body.admin-body .overview-alert,
+body.admin-body .overview-note,
+body.admin-body .analytics-tile,
+body.admin-body .report-card,
+body.admin-body .finance-card{
+  background:#fff!important;border:1px solid #dce1e8!important;border-radius:7px!important;
+  box-shadow:0 1px 2px #1018280a!important;
+}
+body.admin-body .admin-card{padding:20px!important;margin-bottom:16px!important}
+body.admin-body .admin-card h3{color:#263244!important;font-size:15px!important;font-weight:650}
+body.admin-body .card-help{color:#667085!important}
+body.admin-body .admin-card h2,
+body.admin-body .admin-view h2.subsection-title{color:#263244}
+body.admin-body .admin-view form.upload-form,
+body.admin-body .admin-view .expense-form,
+body.admin-body .admin-view .staff-form,
+body.admin-body .admin-view .filter-bar{
+  background:#f8f9fb!important;border:1px solid #dce1e8!important;border-radius:6px!important;
+}
+body.admin-body .admin-view label{color:#344054}
+body.admin-body .admin-view input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]),
+body.admin-body .admin-view select,
+body.admin-body .admin-view textarea{
+  border:1px solid #cbd3df!important;border-radius:4px!important;background:#fff!important;color:#263244!important;
+  box-shadow:none!important;
+}
+body.admin-body .admin-view input:focus,
+body.admin-body .admin-view select:focus,
+body.admin-body .admin-view textarea:focus{
+  border-color:#8ba9d5!important;box-shadow:0 0 0 2px #d9e7fa!important;outline:0;
+}
+body.admin-body .admin-view button,
+body.admin-body .admin-topbar button{
+  border-radius:4px!important;box-shadow:none!important;letter-spacing:0!important;
+}
+body.admin-body .admin-view .outline-btn,
+body.admin-body .admin-topbar .outline-btn{
+  background:#fff!important;color:#344054!important;border:1px solid #cbd3df!important;
+}
+body.admin-body .admin-view .outline-btn:hover,
+body.admin-body .admin-topbar .outline-btn:hover{background:#f2f5f9!important;border-color:#9eacbf!important}
+body.admin-body .admin-view .gold-btn,
+body.admin-body .admin-topbar .gold-btn{
+  background:#c9a45c!important;color:#171717!important;border:1px solid #b58d43!important;
+}
+body.admin-body .admin-view table{border-collapse:collapse;background:#fff}
+body.admin-body .admin-view th{background:#f0f3f7;color:#344054;font-weight:700}
+body.admin-body .admin-view th,
+body.admin-body .admin-view td{border-bottom:1px solid #e2e6ed;padding:10px 12px}
+body.admin-body .admin-search-wrap{border-radius:4px!important;border-color:#cbd3df!important;background:#f8f9fb!important}
+body.admin-body .notification-btn{border-radius:4px!important;border-color:#cbd3df!important}
+body.admin-body .profile-avatar{border-radius:5px!important;background:#263244!important;color:#f3d99c!important}
+body.admin-body .notification-panel{border-radius:6px!important;border-color:#cbd3df!important}
+body.admin-body .studio-quick-nav{border-bottom:1px solid #d8dee8}
+@media(max-width:900px){
+ body.admin-body .admin-app{grid-template-columns:minmax(0,1fr)}
+ body.admin-body .admin-sidebar{background:#eef1f5!important}
+ body.admin-body .admin-content{padding-top:20px!important}
+}
+@media(max-width:560px){
+ body.admin-body .admin-topbar{padding:10px 12px!important}
+ body.admin-body .admin-content{padding:16px 10px 36px!important}
+ body.admin-body .admin-card{padding:14px!important}
+ body.admin-body .section-intro{align-items:flex-start;gap:10px}
+}
