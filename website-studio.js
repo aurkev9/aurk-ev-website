@@ -774,6 +774,12 @@ function chooseStudioPreset(id){
 $("studioThemePreset")?.addEventListener("change",event=>chooseStudioPreset(event.target.value));
 $("studioThemePreviewFrame")?.addEventListener("load",()=>{applyThemeToPreview();});
 $("studioThemePreviewRefresh")?.addEventListener("click",()=>{const preview=$("studioThemePreviewFrame");if(preview){preview.src="index.html?page=home&studioPreview=1&refresh="+Date.now();}});
+document.querySelectorAll("#studioThemePanel [data-theme-tab]").forEach(button=>button.addEventListener("click",()=>{
+ const key=button.dataset.themeTab;
+ document.querySelectorAll("#studioThemePanel [data-theme-tab]").forEach(tab=>{const active=tab===button;tab.classList.toggle("is-active",active);tab.setAttribute("aria-selected",String(active));});
+ document.querySelectorAll("#studioThemePanel [data-theme-page]").forEach(page=>{page.hidden=page.dataset.themePage!==key;});
+}));
+
 
 $("studioApplyTheme")?.addEventListener("click",()=>{draft.theme={...draft.theme,...readStudioTheme()};applyThemeToPreview();applyStudioPreset(frame.contentDocument,draft.theme);setStatus("Brand colours, gradient and shape pattern applied to preview. Save draft to keep them.");});
 
