@@ -2499,3 +2499,137 @@ body.storefront .product-modal-card{
 body.storefront .site-header nav.show{background:#f4fbf5!important;border-color:#d5e8d9!important}
 body.storefront a:focus-visible,
 body.storefront button:focus-visible{outline-color:#39d353!important}
+
+
+/* AUR-K EV — modern responsive footer */
+body.storefront .aurk-footer{
+  display:block!important;
+  padding:0!important;
+  background:linear-gradient(135deg,#082914 0%,#0d3b1c 52%,#125126 100%)!important;
+  color:#eaf8ed!important;
+  border-top:1px solid rgba(119,230,139,.3)!important;
+}
+body.storefront .aurk-footer-main{
+  width:min(1240px,calc(100% - 64px));
+  margin:0 auto;
+  padding:68px 0 54px;
+  display:grid;
+  grid-template-columns:minmax(240px,1.6fr) repeat(3,minmax(145px,1fr));
+  gap:clamp(28px,5vw,76px);
+  align-items:start;
+}
+body.storefront .aurk-footer-brand{max-width:340px}
+body.storefront .aurk-footer-logo{display:inline-flex;align-items:center;margin-bottom:16px}
+body.storefront .aurk-footer-logo .brand-logo{width:150px;height:auto;max-height:72px;object-fit:contain}
+body.storefront .aurk-footer-tagline{
+  margin:0 0 10px!important;
+  color:#a7f3b4!important;
+  font-size:18px!important;
+  font-weight:750;
+  letter-spacing:-.025em;
+}
+body.storefront .aurk-footer-about{
+  max-width:330px;
+  margin:0 0 22px!important;
+  color:#c3d9c8!important;
+  font-size:13px!important;
+  line-height:1.8!important;
+}
+body.storefront .aurk-footer-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:18px;
+  padding:12px 16px;
+  border:1px solid rgba(133,235,151,.55);
+  border-radius:7px;
+  background:rgba(57,211,83,.12);
+  color:#b5f6c0!important;
+  font-size:12px;
+  font-weight:750;
+  text-decoration:none;
+  transition:background .2s ease,transform .2s ease;
+}
+body.storefront .aurk-footer-cta:hover{background:rgba(57,211,83,.22);transform:translateY(-2px)}
+body.storefront .aurk-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+body.storefront .aurk-footer-column h3{
+  margin:5px 0 9px!important;
+  color:#f4fff5!important;
+  font-size:12px!important;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+body.storefront .aurk-footer-column a{
+  color:#c4d9c9!important;
+  font-size:13px!important;
+  line-height:1.55;
+  text-decoration:none;
+  transition:color .18s ease,transform .18s ease;
+}
+body.storefront .aurk-footer-column a:hover{color:#9beaab!important;transform:translateX(3px)}
+body.storefront .aurk-footer-column p{
+  margin:0 0 2px!important;
+  color:#c4d9c9!important;
+  font-size:13px!important;
+  line-height:1.8!important;
+}
+body.storefront .aurk-footer-contact a[href^="tel:"]{color:#9beaab!important;font-weight:750}
+body.storefront .aurk-footer-bottom{
+  width:min(1240px,calc(100% - 64px));
+  margin:0 auto;
+  min-height:72px;
+  padding:17px 0;
+  border-top:1px solid rgba(190,232,198,.18);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+body.storefront .aurk-footer-bottom p,
+body.storefront .aurk-footer-made{
+  margin:0!important;
+  color:#a9c4af!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+body.storefront .aurk-back-top{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#b5f6c0!important;
+  font-size:12px!important;
+  font-weight:750;
+  text-decoration:none;
+}
+body.storefront .aurk-back-top span{font-size:17px}
+@media(max-width:900px){
+  body.storefront .aurk-footer-main{
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:34px 28px;
+  }
+  body.storefront .aurk-footer-brand{grid-column:1/-1;max-width:540px}
+}
+@media(max-width:600px){
+  body.storefront .aurk-footer-main{
+    width:calc(100% - 40px);
+    padding:46px 0 34px;
+    grid-template-columns:1fr 1fr;
+    gap:30px 20px;
+  }
+  body.storefront .aurk-footer-brand{grid-column:1/-1}
+  body.storefront .aurk-footer-logo .brand-logo{width:132px}
+  body.storefront .aurk-footer-tagline{font-size:17px!important}
+  body.storefront .aurk-footer-column h3{font-size:10px!important;letter-spacing:.09em}
+  body.storefront .aurk-footer-column a,
+  body.storefront .aurk-footer-column p{font-size:12px!important}
+  body.storefront .aurk-footer-bottom{
+    width:calc(100% - 40px);
+    min-height:unset;
+    padding:18px 0 24px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:10px;
+  }
+  body.storefront .aurk-footer-made{grid-column:1/-1;grid-row:2}
+  body.storefront .aurk-back-top{grid-column:2;grid-row:1}
+}
